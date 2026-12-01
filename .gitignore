@@ -1,0 +1,32 @@
+# --- Secrets: never commit these ---
+.env
+.env.*
+!.env.example
+*.env
+.envrc
+secrets/
+secret/
+*.secret
+*secret*.json
+credentials.json
+*credentials*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*apikey*
+*api_key*
+*api-key*
+.npmrc
+.netrc
+
+# --- Local and build clutter ---
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+textures/
