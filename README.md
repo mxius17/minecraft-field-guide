@@ -4,6 +4,10 @@ A static website that turns fifteen popular Minecraft reference charts into anim
 
 Every page keeps the original chart's design and adds animations and a camera "zoom-in" on each item with extra detail, drawn with the game's own textures.
 
+## Live site
+
+https://mxius17.github.io/minecraft-field-guide/
+
 ## Run it
 
 No build step. Serve the folder with any static server and open `index.html`:
