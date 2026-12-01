@@ -1,3 +1,10 @@
+/* compact site menu for phones and tablets */
+(()=>{const n=document.querySelector('nav'),b=n&&n.querySelector('.navbtn');if(!b)return;
+  const set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
+  b.addEventListener('click',e=>{e.stopPropagation();set(!n.classList.contains('open'))});
+  document.addEventListener('click',e=>{if(!n.contains(e.target))set(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus()}});
+  const cur=n.querySelector('[aria-current]');if(cur&&matchMedia('(min-width:901px)').matches)cur.scrollIntoView({block:'nearest',inline:'center'})})();
 {
 const $=s=>document.querySelector(s);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;

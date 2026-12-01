@@ -100,7 +100,7 @@ function invSvg(fill){
 function inPoly(x,y,p){const P=p.map(([c,r])=>[7+18*c,83+18*r]);let ins=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,yi]=P[i],[xj,yj]=P[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))ins=!ins}return ins}
 if($('#inventory')){
   let filled=false;const draw=()=>{$('#invsvg').innerHTML=invSvg(filled)};
-  $('#inventory').innerHTML=`<h1 class="ihead fade">Minecraft Inventory<br>Management</h1><svg id="invsvg" viewBox="-2 -2 180 170" role="img" aria-label="Inventory layout"></svg>`;draw();
+  $('#inventory').innerHTML=`<h1 class="ihead fade">Minecraft Inventory<br>Management</h1><svg id="invsvg" viewBox="-2 -2 180 170" role="img" aria-label="Inventory layout"></svg><ul class="ilegend fade">${REG.map(R=>`<li><button type="button" data-leg="${R[0]}"><i style="background:${R[2]}"></i>${R[1]}</button></li>`).join('')}</ul>`;draw();
   $('#invfill').addEventListener('click',e=>{filled=!filled;e.currentTarget.setAttribute('aria-pressed',filled);e.currentTarget.textContent=filled?'Show the empty layout':'Fill with example items';draw()});
   const RM_={};REG.forEach(r=>RM_[r[0]]=r);
   const Z=Zoomer({poster:$('#inventory'),theme:'t-gui',order:REG.map(r=>r[0]),key:c=>c.dataset.k,target:c=>c.querySelector('polygon'),cellFor:k=>$(`#inventory .ireg[data-k="${k}"]`),
@@ -110,6 +110,7 @@ if($('#inventory')){
       <section class="zc"><h3>Handy controls</h3><p>Number keys 1–9 swap the item under your cursor into that hotbar slot. Shift-click moves a whole stack. Double-click collects matching items. F swaps an item to your offhand.</p></section>
       <section class="zc"><h3>Keep it consistent</h3><p>Using the same layout every time means your hands find items without looking, which matters most in a fight or a fall.</p></section></div>`}});
   wire($('#inventory'),'.ireg',Z);
+  $('#inventory').addEventListener('click',ev=>{const b=ev.target.closest('[data-leg]');if(b)Z.open($(`#inventory .ireg[data-k="${b.dataset.leg}"]`))});
 }
 
 /* =================== LEATHER DYE MIXING =================== */

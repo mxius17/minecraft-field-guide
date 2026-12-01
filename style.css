@@ -545,3 +545,33 @@ img.ghost{opacity:.28;filter:grayscale(1)}
 .t13 .art{background:#fff}.t14 .art{background:#fff}.t15 .art{background:#c6c6c6}
 .chip{background:#26262a;border:2px solid #38383e;color:#ddd;font:600 15px "Pixelify Sans";padding:7px 14px;border-radius:3px;cursor:pointer}
 .chip[aria-pressed=true]{border-color:#b48cff;background:#3a2c58;color:#fff}
+
+/* ===== responsive fixes ===== */
+nav{align-items:center}
+.navbtn{display:none}
+.navlinks{display:contents}
+.mob{display:none}
+.ilegend{display:none}
+@media(max-width:900px){
+  nav{flex-wrap:nowrap;justify-content:space-between;padding:6px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));position:sticky}
+  .navbtn{display:flex;align-items:center;gap:6px;background:#2c2c30;border:2px solid #44444a;color:#fff;font:600 15px "Pixelify Sans";padding:7px 12px;border-radius:3px;cursor:pointer;max-width:60vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .navbtn[aria-expanded=true]{border-color:#b48cff}
+  .navlinks{display:none;position:absolute;left:0;right:0;top:100%;background:#1b1b1d;border-bottom:2px solid #333;padding:10px max(16px,env(safe-area-inset-left,0px)) 14px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px;max-height:calc(100svh - 60px);overflow-y:auto;box-shadow:0 12px 24px rgba(0,0,0,.5)}
+  nav.open .navlinks{display:grid}
+  .navlinks a{padding:10px 12px;background:#242428}
+  .mob{display:block}
+  .cposter{overflow-x:auto}.cposter svg{min-width:620px}
+  .lgrid{min-width:560px}
+  .ilegend{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:12px 0 0;padding:0}
+  .ilegend button{display:flex;align-items:center;gap:6px;background:#f2f2f2;border:1px solid #bbb;border-radius:3px;padding:6px 9px;font:600 13px Arial,Helvetica,sans-serif;color:#222;cursor:pointer}
+  .ilegend i{width:12px;height:12px;border-radius:2px;display:inline-block}
+}
+@media(max-width:560px){
+  .fgrid{grid-template-columns:minmax(0,1fr)}
+  .fs{font-size:14px}
+  .tradegrid{grid-template-columns:minmax(0,1fr)}
+  .band{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+  .zright{padding-left:14px;padding-right:14px}
+  .znav{gap:4px}.znav button{min-width:40px;height:40px}
+}
+@media(max-width:560px){.ilab{display:none}}
