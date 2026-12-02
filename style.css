@@ -575,3 +575,4 @@ nav{align-items:center}
   .znav{gap:4px}.znav button{min-width:40px;height:40px}
 }
 @media(max-width:560px){.ilab{display:none}}
+.brew .bx text.dur{fill:#2f4fc4}

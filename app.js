@@ -234,82 +234,89 @@ $('#egrid').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')retur
 }
 if($('#brew')){
 /* ---------- small item icons for brewing ---------- */
-const NAME={fse:'fermented_spider_eye',red:'redstone',glow:'glowstone_dust',wart:'nether_wart',gun:'gunpowder',breath:'dragon_breath',carrot:'golden_carrot',plaincarrot:'carrot',magma:'magma_cream',rabbit:'rabbit_foot',sugar:'sugar',puffer:'pufferfish',melon:'glistering_melon_slice',spider:'spider_eye',tear:'ghast_tear',blaze:'blaze_powder',mushroom:'brown_mushroom',nugget:'gold_nugget',slime:'slime_ball',melonslice:'melon_slice'};
-const ic=(k,x,y,s=2)=>`<image href="${TEX['item_'+NAME[k]]}" x="${x}" y="${y}" width="${8*s}" height="${8*s}" style="image-rendering:pixelated"/>`;
-/* ---------- 2. Brewing chart ---------- */
-const WATER='#385dc6',B=355,U=560,W=130,H=42;
+const NAME={fse:'fermented_spider_eye',red:'redstone',glow:'glowstone_dust',wart:'nether_wart',gun:'gunpowder',breath:'dragon_breath',carrot:'golden_carrot',plaincarrot:'carrot',magma:'magma_cream',rabbit:'rabbit_foot',sugar:'sugar',puffer:'pufferfish',melon:'glistering_melon_slice',spider:'spider_eye',tear:'ghast_tear',blaze:'blaze_powder',mushroom:'brown_mushroom',nugget:'gold_nugget',slime:'slime_ball',melonslice:'melon_slice',turtle:'turtle_helmet',scute:'turtle_scute',phantom:'phantom_membrane',breeze:'breeze_rod',cobweb:'cobweb',slimeb:'slime_block',stone:'stone'};
+const TX=k=>TEX['item_'+NAME[k]]||TEX['block_'+NAME[k]];
+const ic=(k,x,y,s=2)=>`<image href="${TX(k)}" x="${x}" y="${y}" width="${8*s}" height="${8*s}" style="image-rendering:pixelated"/>`;
+/* ---------- 2. Brewing chart (Minecraft 1.21 layout) ---------- */
+const WATER='#385dc6',B=372,U=566,W=124,H=42,TRX=293,AW={x:265,y:700};
 const N={};const node=(id,x,cy,lines,c,o={})=>N[id]={id,x,cy,w:o.w||W,h:o.h||H,lines,c,...o};
-node('water',10,455,['Water Bottle'],WATER,{w:125,h:36});
-node('awk',125,525,['Awkward Potion','(No Effects)'],WATER,{p:'water'});
-node('splash',125,620,['Splash Potion'],'#385dc6',{p:'water',h:36});
-node('ling',125,705,['Lingering Potion'],'#385dc6',{p:'splash',h:36});
-node('mund',125,805,['Mundane Potion','(No Effects)'],WATER,{p:'water',grey:1});
-node('thick',125,870,['Thick Potion','(No Effects)'],WATER,{p:'water',grey:1});
-const P=(id,x,cy,name,d,c,p,hearts)=>node(id,x,cy,d?['Potion of',name,d]:['Potion of',name],c,{p,hearts});
-P('nv',B,30,'Night Vision','(3:00)','#1f1fa1','awk');P('nvp',U,30,'Night Vision +','(8:00)','#1f1fa1','nv');
-P('inv',B,95,'Invisibility','(3:00)','#7f8392','nv');P('invp',U,95,'Invisibility +','(8:00)','#7f8392','inv');
-P('fire',B,145,'Fire Resistance','(3:00)','#e49a3a','awk');P('firep',U,145,'Fire Resistance +','(8:00)','#e49a3a','fire');
-P('leap',B,225,'Leaping','(3:00)','#22ff4c','awk');P('leap2',U,200,'Leaping II','(1:30)','#22ff4c','leap');P('leapp',U,250,'Leaping +','(8:00)','#22ff4c','leap');
-P('slow',B,320,'Slowness','(-15% ; 1:30)','#5a6c81','swift');P('slowp',U,320,'Slowness +','(-15% ; 4:00)','#5a6c81','slow');
-P('swift',B,403,'Swiftness','(+20% ; 3:00)','#7cafc6','awk');P('swiftp',U,378,'Swiftness +','(+20% ; 8:00)','#7cafc6','swift');P('swift2',U,428,'Swiftness II','(+40% ; 1:30)','#7cafc6','swift');
-P('wb',B,477,'Water Breathing','(3:00)','#2e5299','awk');P('wbp',U,477,'Water Breathing +','(8:00)','#2e5299','wb');
-P('heal',B,527,'Healing','','#f82423','awk',['#e01b1b',2]);P('heal2',U,527,'Healing II','','#f82423','heal',['#e01b1b',3]);
-P('harm',B,592,'Harming','','#430a09','heal',['#111',2]);P('harm2',U,592,'Harming II','','#430a09','harm',['#111',3]);
-P('poison',B,677,'Poison','(0:45)','#4e9331','awk');P('poison2',U,652,'Poison II','(0:21)','#4e9331','poison');P('poisonp',U,702,'Poison +','(1:30)','#4e9331','poison');
-P('regen',B,771,'Regeneration','(0:45)','#cd5cab','awk');P('regenp',U,748,'Regeneration +','(1:30)','#cd5cab','regen');P('regen2',U,795,'Regeneration II','(0:21)','#cd5cab','regen');
-P('str',B,868,'Strength','(3:00)','#932423','awk',['#e01b1b',1]);P('strp',U,845,'Strength +','(8:00)','#932423','str',['#e01b1b',1]);P('str2',U,892,'Strength II','(1:30)','#932423','str',['#e01b1b',2]);
-P('weak',B,948,'Weakness','(1:30)','#484d48','water',['#e01b1b',1]);P('weakp',U,948,'Weakness +','(4:00)','#484d48','weak',['#e01b1b',1]);
+node('water',35,615,['Water Bottle'],WATER,{w:120,h:36});
+node('awk',145,700,['Awkward Potion','(No Effects)'],WATER,{p:'water',w:120});
+node('splash',145,793,['Splash Potion'],WATER,{p:'water',h:36,w:120});
+node('ling',145,872,['Lingering Potion'],WATER,{p:'splash',h:36,w:120});
+node('mund',145,1150,['Mundane Potion','(No Effects)'],WATER,{p:'water',grey:1,w:120});
+node('thick',145,1205,['Thick Potion','(No Effects)'],WATER,{p:'water',grey:1,w:120});
+const P=(id,x,cy,name,d,c,p,hearts,o={})=>node(id,x,cy,d?['Potion of',name,d]:['Potion of',name],c,{p,hearts,...o});
+P('weak',145,965,'Weakness','(-4 dmg ; 1:30)','#484d48','water',null,{w:120});P('weakp',145,1043,'Weakness +','(-4 dmg ; 4:00)','#484d48','weak',null,{w:120});
+P('swift',B,80,'Swiftness','(+20% ; 3:00)','#33ebff','awk');P('swift2',U,60,'Swiftness II','(+40% ; 1:30)','#33ebff','swift');P('swiftp',U,104,'Swiftness +','(+20% ; 8:00)','#33ebff','swift');
+P('slow',B,192,'Slowness','(-15% ; 1:30)','#8bafe0','swift');P('slowp',U,172,'Slowness +','(-15% ; 4:00)','#8bafe0','slow');P('slow4',U,220,'Slowness IV','(-60% ; 0:20)','#8bafe0','slow');
+P('leap',B,304,'Leaping','(+½ block ; 3:00)','#fdff84','awk');P('leapp',U,284,'Leaping +','(+½ block ; 8:00)','#fdff84','leap');P('leap2',U,330,'Leaping II','(+1¼ blocks ; 1:30)','#fdff84','leap');
+P('str',B,405,'Strength','(+3 dmg ; 3:00)','#ffc700','awk');P('strp',U,385,'Strength +','(+3 dmg ; 8:00)','#ffc700','str');P('str2',U,430,'Strength II','(+6 dmg ; 1:30)','#ffc700','str');
+P('heal',B,485,'Healing','','#f82423','awk',['#e01b1b',2]);P('heal2',U,485,'Healing II','','#f82423','heal',['#e01b1b',4]);
+P('harm',B,556,'Harming','','#a9656a','heal',['#111',2]);P('harm2',U,556,'Harming II','','#a9656a','harm',['#111',4]);
+P('poison',B,650,'Poison','(1.25s ; 0:45)','#87a363','awk');P('poison2',U,628,'Poison II','(0.6s ; 0:21)','#87a363','poison');P('poisonp',U,672,'Poison +','(1.25s ; 1:30)','#87a363','poison');
+P('regen',B,748,'Regeneration','(2.5s ; 0:45)','#cd5cab','awk');P('regenp',U,726,'Regeneration +','(2.5s ; 1:30)','#cd5cab','regen');P('regen2',U,770,'Regeneration II','(1.2s ; 0:22)','#cd5cab','regen');
+P('fire',B,828,'Fire Resistance','(3:00)','#ff9900','awk');P('firep',U,828,'Fire Resistance +','(8:00)','#ff9900','fire');
+P('wb',B,892,'Water Breathing','(3:00)','#98dac0','awk');P('wbp',U,892,'Water Breathing +','(8:00)','#98dac0','wb');
+P('nv',B,956,'Night Vision','(3:00)','#c2ff66','awk');P('nvp',U,956,'Night Vision +','(8:00)','#c2ff66','nv');
+P('inv',B,1020,'Invisibility','(3:00)','#f6f6f6','nv');P('invp',U,1020,'Invisibility +','(8:00)','#f6f6f6','inv');
+node('turtle',B,1103,['Potion of the','Turtle Master','(IV / III ; 0:20)'],'#8e6bc7',{p:'awk'});node('turtlep',U,1083,['Potion of the','Turtle Master +','(IV / III ; 0:40)'],'#8e6bc7',{p:'turtle'});node('turtle2',U,1128,['Potion of the','Turtle Master II','(VI / IV ; 0:20)'],'#8e6bc7',{p:'turtle'});
+P('fall',B,1185,'Slow Falling','(1:30)','#f3cfb9','awk');P('fallp',U,1185,'Slow Falling +','(4:00)','#f3cfb9','fall');
+P('wind',B,1245,'Wind Charging','(3:00)','#bdc9ff','awk');P('weave',B,1310,'Weaving','(3:00)','#78695a','awk');P('ooze',B,1373,'Oozing','(3:00)','#99ffa3','awk');P('infest',B,1436,'Infestation','(3:00)','#8c9b8c','awk');
 const E=[];const top=n=>n.cy-n.h/2,bot=n=>n.cy+n.h/2;
 const edge=(f,t,d,o={})=>E.push({f,t,d,...o});
-const hz=(f,t,mod)=>{const a=N[f],b=N[t];const d=a.cy===b.cy?`M${a.x+a.w} ${a.cy}H${b.x-3}`:`M${a.x+a.w} ${a.cy}H512V${b.cy}H${b.x-3}`;edge(f,t,d,{mod,mx:522,my:b.cy-17})};
-const vt=(f,t,x,mod='fse')=>{const a=N[f],b=N[t];const dn=a.cy<b.cy;const y1=dn?bot(a):top(a),y2=dn?top(b)-3:bot(b)+3;edge(f,t,`M${x} ${y1}V${y2}`,{mod,mx:x+5,my:(y1+y2)/2-8})};
-const trunk=(t,ing,name)=>{const b=N[t];edge('awk',t,`M255 525H280V${b.cy}H${B-3}`,{ing,name})};
-trunk('nv','carrot','Golden Carrot');trunk('fire','magma','Magma Cream');trunk('leap','rabbit',"Rabbit's Foot");trunk('swift','sugar','Sugar');trunk('wb','puffer','Pufferfish');trunk('heal','melon','Glistering|Melon');trunk('poison','spider','Spider Eye');trunk('regen','tear','Ghast Tear');trunk('str','blaze','Blaze Powder');
-hz('nv','nvp','red');vt('nv','inv',420);vt('nvp','invp',625);hz('inv','invp','red');hz('fire','firep','red');
-hz('leap','leap2','glow');hz('leap','leapp','red');vt('leap','slow',420);vt('leapp','slowp',625);
-vt('swift','slow',405);vt('swiftp','slowp',625);hz('slow','slowp','red');hz('swift','swiftp','red');hz('swift','swift2','glow');
-hz('wb','wbp','red');hz('heal','heal2','glow');vt('heal','harm',420);vt('heal2','harm2',625);hz('harm','harm2','glow');
-vt('poison','harm',405);vt('poison2','harm2',640);hz('poison','poison2','glow');hz('poison','poisonp','red');
-hz('regen','regenp','red');hz('regen','regen2','glow');hz('str','strp','red');hz('str','str2','glow');hz('weak','weakp','red');
-edge('water','awk',`M48 ${bot(N.water)}V525H122`,{ing:'wart',name:'Nether Wart',lx:58,ly:540,ix:72,iy:496});
-edge('water','splash','M48 525V620H122',{dash:1,ing:'gun',name:'Gunpowder',lx:58,ly:636,ix:74,iy:592});
-edge('splash','ling',`M160 ${bot(N.splash)}V${top(N.ling)-3}`,{dash:1,ing:'breath',name:"Dragon's Breath",lx:170,ly:666,ix:176,iy:640,left:1});
-edge('water','mund','M48 620V805H122');
-edge('water','thick','M48 805V870H122',{ing:'glow',name:'',ix:76,iy:842});
-edge('water','weak',`M48 870V948H${B-3}`,{mod:'fse',mx:92,my:930});
-// stripes
-const bands=[[4,120],[120,172],[172,277],[277,348],[348,452],[452,500],[500,620],[620,726],[726,820],[820,918],[918,986]];
+const hz=(f,t,mod)=>{const a=N[f],b=N[t];const d=a.cy===b.cy?`M${a.x+a.w} ${a.cy}H${b.x-3}`:`M${a.x+a.w} ${a.cy}H520V${b.cy}H${b.x-3}`;edge(f,t,d,{mod,mx:526,my:b.cy-19})};
+const vt=(f,t,x,mod='fse')=>{const a=N[f],b=N[t];const dn=a.cy<b.cy;const y1=dn?bot(a):top(a),y2=dn?top(b)-3:bot(b)+3;edge(f,t,`M${x} ${y1}V${y2}`,{mod,mx:x+6,my:(y1+y2)/2-8})};
+const trunk=(t,ing,name)=>{const b=N[t];edge('awk',t,`M${AW.x} ${AW.y}H${TRX}V${b.cy}H${B-3}`,{ing,name,ix:310,iy:b.cy-31,lx:300,ly:b.cy+16})};
+trunk('swift','sugar','Sugar');trunk('leap','rabbit',"Rabbit's Foot");trunk('str','blaze','Blaze Powder');trunk('heal','melon','Glistering|Melon Slice');trunk('poison','spider','Spider Eye');trunk('regen','tear','Ghast Tear');trunk('fire','magma','Magma Cream');trunk('wb','puffer','Pufferfish');trunk('nv','carrot','Golden Carrot');trunk('turtle','turtle','Turtle Shell');trunk('fall','phantom','Phantom|Membrane');trunk('wind','breeze','Breeze Rod');trunk('weave','cobweb','Cobweb');trunk('ooze','slimeb','Slime Block');trunk('infest','stone','Stone|(Non-infested)');
+hz('swift','swift2','glow');hz('swift','swiftp','red');vt('swift','slow',434);vt('swiftp','slowp',628);
+hz('slow','slowp','red');hz('slow','slow4','glow');vt('leap','slow',434);
+edge('leapp','slowp',`M${U+W} 284H708V172H${U+W+3}`,{mod:'fse',mx:690,my:236});
+hz('leap','leapp','red');hz('leap','leap2','glow');hz('str','strp','red');hz('str','str2','glow');
+hz('heal','heal2','glow');vt('heal','harm',434);vt('heal2','harm2',628);hz('harm','harm2','glow');
+vt('poison','harm',434);vt('poison2','harm2',628);hz('poison','poison2','glow');hz('poison','poisonp','red');
+hz('regen','regenp','red');hz('regen','regen2','glow');hz('fire','firep','red');hz('wb','wbp','red');
+hz('nv','nvp','red');vt('nv','inv',434);vt('nvp','invp',628);hz('inv','invp','red');
+hz('turtle','turtlep','red');hz('turtle','turtle2','glow');hz('fall','fallp','red');
+edge('water','awk',`M42 ${bot(N.water)}V700H142`,{ing:'wart',name:'Nether Wart',lx:52,ly:718,ix:86,iy:672});
+edge('water','splash','M42 700V793H142',{dash:1,ing:'gun',name:'Gunpowder',lx:52,ly:810,ix:86,iy:765});
+edge('splash','ling',`M205 ${bot(N.splash)}V${top(N.ling)-3}`,{dash:1,ing:'breath',ix:213,iy:820});
+edge('water','weak','M42 793V965H142',{ing:'fse',name:'Fermented|Spider Eye',lx:52,ly:983,ix:86,iy:937});
+edge('weak','weakp',`M205 ${bot(N.weak)}V${top(N.weakp)-3}`,{mod:'red',mx:213,my:995});
+edge('water','mund','M42 965V1150H142');
+edge('water','thick','M42 1150V1205H142',{ing:'glow',name:'Glowstone Dust',lx:52,ly:1223,ix:86,iy:1177});
+const bands=[[30,140],[140,250],[250,355],[355,455],[455,595],[595,700],[700,795],[795,860],[860,925],[925,1055],[1055,1155],[1155,1215],[1215,1280],[1280,1342],[1342,1405],[1405,1470]];
 let s=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="ahh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7b3fe4"/></marker></defs>`;
-s+=`<rect x="266" y="4" width="470" height="982" fill="#dfe6ef" stroke="#a9b6c8"/>`+bands.map(([a,b],i)=>`<rect x="267" y="${a}" width="468" height="${b-a}" fill="${i%2?'#d2dbe7':'#e4eaf2'}"/>`).join('');
-s+=`<text x="54" y="48" font-size="30" font-weight="700">Brewing</text><text x="40" y="72" font-size="15" font-weight="700">in Minecraft 1.9</text>`;
-s+=`<rect x="20" y="92" width="225" height="190" fill="#e8f4df" stroke="#9cc48a"/>
-${ic('fse',30,104)}<text x="52" y="117" font-size="11" font-weight="700">= Fermented Spider Eye</text>
-${ic('red',30,128)}<text x="52" y="141" font-size="11" font-weight="700">= Redstone</text>
-${ic('glow',30,152)}<text x="52" y="165" font-size="11" font-weight="700">= Glowstone Dust</text>
-<line x1="30" x2="235" y1="180" y2="180" stroke="#9cc48a"/>
-${ic('fse',30,188)}<text x="52" y="201" font-size="12">=</text>${ic('spider',64,188)}<text x="84" y="201" font-size="12">+</text>${ic('sugar',96,188)}<text x="116" y="201" font-size="12">+</text>${ic('mushroom',128,188)}
-${ic('melon',30,214)}<text x="52" y="227" font-size="12">=</text>${ic('melonslice',64,214)}<text x="84" y="227" font-size="12">+ 8</text>${ic('nugget',110,216)}
-${ic('carrot',30,240)}<text x="52" y="253" font-size="12">=</text>${ic('plaincarrot',64,240)}<text x="84" y="253" font-size="12">+ 8</text>${ic('nugget',110,242)}
-${ic('magma',30,262)}<text x="52" y="275" font-size="12">=</text>${ic('slime',64,262)}<text x="84" y="275" font-size="12">+</text>${ic('blaze',98,262)}`;
-s+=`<image href="${TEX.item_glass_bottle}" x="28" y="318" width="40" height="40" style="image-rendering:pixelated"/><text x="70" y="372" font-size="11" font-weight="700">Glass Bottle</text><path class="e draw" pathLength="1" d="M48 352V${top(N.water)-3}" marker-end="url(#ah)"/>`;
-s+=`<g id="edges">`+E.map((e,i)=>`<path class="e ${e.dash?'dash':'draw'}" data-i="${i}" ${e.dash?'':'pathLength="1"'} d="${e.d}" marker-end="url(#ah)" style="animation-delay:${(i*18)}ms"/>`).join('')+`</g>`;
-// labels
+s+=`<rect x="280" y="30" width="438" height="1440" fill="#dfe6ef" stroke="#a9b6c8"/>`+bands.map(([a,b],i)=>`<rect x="281" y="${a}" width="436" height="${b-a}" fill="${i%2?'#d2dbe7':'#e4eaf2'}"/>`).join('');
+s+=`<text x="135" y="160" text-anchor="middle" font-size="32" font-weight="700">Brewing</text><text x="135" y="190" text-anchor="middle" font-size="19" font-weight="700">in Minecraft 1.21</text>`;
+s+=`<rect x="28" y="228" width="218" height="272" fill="#e8f4df" stroke="#9cc48a"/>
+${ic('fse',38,242)}<text x="62" y="255" font-size="11" font-weight="700">=  Fermented Spider Eye</text>
+${ic('red',38,270)}<text x="62" y="283" font-size="11" font-weight="700">=  Redstone Dust</text>
+${ic('glow',38,298)}<text x="62" y="311" font-size="11" font-weight="700">=  Glowstone Dust</text>
+${ic('breath',38,326)}<text x="62" y="339" font-size="11" font-weight="700">=  Dragon's Breath</text>
+<line x1="38" x2="236" y1="356" y2="356" stroke="#9cc48a"/>
+${ic('fse',38,366)}<text x="62" y="379" font-size="12">=</text>${ic('spider',76,366)}<text x="96" y="379" font-size="12">+</text>${ic('sugar',108,366)}<text x="128" y="379" font-size="12">+</text>${ic('mushroom',140,366)}
+${ic('melon',38,392)}<text x="62" y="405" font-size="12">=</text>${ic('melonslice',76,392)}<text x="96" y="405" font-size="12">+ 8</text>${ic('nugget',122,394)}
+${ic('carrot',38,418)}<text x="62" y="431" font-size="12">=</text>${ic('plaincarrot',76,418)}<text x="96" y="431" font-size="12">+ 8</text>${ic('nugget',122,420)}
+${ic('magma',38,444)}<text x="62" y="457" font-size="12">=</text>${ic('slime',76,444)}<text x="96" y="457" font-size="12">+</text>${ic('blaze',108,444)}
+${ic('turtle',38,470)}<text x="62" y="483" font-size="12">=  5</text>${ic('scute',90,470)}`;
+s+=`<image href="${TEX.item_glass_bottle}" x="24" y="512" width="40" height="40" style="image-rendering:pixelated"/><text x="72" y="538" font-size="15" font-weight="700">Glass Bottle</text><path class="e draw" pathLength="1" d="M42 556V${top(N.water)-3}" marker-end="url(#ah)"/>`;
+s+=`<text x="88" y="1072" text-anchor="middle" font-size="8">(Non-infested)</text>`+['red','breeze','stone','slimeb','cobweb','melon','spider','rabbit','sugar','tear','blaze','magma'].map((k,i)=>ic(k,48+(i%6)*20,1077+Math.floor(i/6)*20)).join('');
+s+=`<g id="edges">`+E.map((e,i)=>`<path class="e ${e.dash?'dash':'draw'}" data-i="${i}" ${e.dash?'':'pathLength="1"'} d="${e.d}" marker-end="url(#ah)" style="animation-delay:${(i*14)}ms"/>`).join('')+`</g>`;
 s+=E.map((e,i)=>{let o='';const b=N[e.t];
   if(e.mod)o+=ic(e.mod,e.mx,e.my);
-  if(e.ing){const ix=e.ix??290,iy=e.iy??b.cy-25;o+=ic(e.ing,ix,iy);
-    if(e.name){const lines=e.name.split('|'),lx=e.lx??286,ly=e.ly??b.cy+13;o+=lines.map((l,j)=>`<text x="${lx}" y="${ly+j*11}">${l.replace("'","&#39;")}</text>`).join('')}}
+  if(e.ing){o+=ic(e.ing,e.ix,e.iy);
+    if(e.name){const lines=e.name.split('|');o+=lines.map((l,j)=>`<text x="${e.lx}" y="${e.ly+j*11}"${/^\(/.test(l)?' font-size="8"':''}>${l.replace("'","&#39;")}</text>`).join('')}}
   return o?`<g class="lab" data-i="${i}">${o}</g>`:''}).join('');
-// boxes
 let bi=0;
 for(const n of Object.values(N)){const t=top(n),cx=n.x+n.w/2+9;const L=n.lines.length,ly0=n.cy-(L-1)*6.5+4;
-  let h=`<g class="bx ${n.grey?'grey':''}" data-n="${n.id}" style="animation-delay:${bi++*25}ms"><rect class="f" x="${n.x}" y="${t}" width="${n.w}" height="${n.h}"/>`;
+  let h=`<g class="bx ${n.grey?'grey':''}" data-n="${n.id}" style="animation-delay:${bi++*22}ms"><rect class="f" x="${n.x}" y="${t}" width="${n.w}" height="${n.h}"/>`;
   h+=`<image class="zti" href="${potion(n.id==='splash'?'splash_potion':n.id==='ling'?'lingering_potion':'potion',n.c)}" x="${n.x+3}" y="${n.cy-12}" width="24" height="24" style="image-rendering:pixelated" ${n.grey?'opacity=".45"':''}/><rect class="bb" x="${n.x+14}" y="${n.cy+3}" width="2" height="2" fill="#fff" style="animation-delay:${(bi%7)*.25}s"/>`;
-  h+=n.lines.map((l,j)=>`<text x="${cx}" y="${ly0+j*13}" text-anchor="middle" class="${j===2||(n.id==='awk'||n.grey)&&j===1?'d':''}">${l}</text>`).join('');
-  if(n.hearts){const[c,k]=n.hearts;for(let j=0;j<k;j++)h+=`<image href="${c==='#111'?TEX.heart_wither:TEX.heart_full}" x="${n.x+n.w-13}" y="${t+3+j*9}" width="9" height="9" style="image-rendering:pixelated"/>`}
+  h+=n.lines.map((l,j)=>`<text x="${cx}" y="${ly0+j*13}" text-anchor="middle" class="${j===2||(n.id==='awk'||n.grey)&&j===1?'d':''}${j===2&&!n.grey&&n.id!=='awk'?' dur':''}">${l}</text>`).join('');
+  if(n.hearts){const[c,k]=n.hearts;for(let j=0;j<k;j++)h+=`<image href="${c==='#111'?TEX.heart_wither:TEX.heart_full}" x="${n.x+n.w-13}" y="${t+3+j*(k>3?9.5:12)}" width="9" height="9" style="image-rendering:pixelated"/>`}
   s+=h+'</g>'}
-// effect icons right
-[['nv',30,'night_vision'],['inv',95,'invisibility'],['fire',145,'fire_resistance'],['leap',225,'jump_boost'],['slow',320,'slowness'],['swift',403,'speed'],['wb',477,'water_breathing'],['poison',677,'poison'],['regen',771,'regeneration'],['str',868,'strength'],['weak',948,'weakness']].forEach(([id,y,f])=>{s+=`<image href="${TEX['fx_'+f]}" x="701" y="${y-12}" width="24" height="24" style="image-rendering:pixelated"/>`});
-s+=`<text class="hint" x="20" y="975">Hover a potion to trace its recipe. Click it to zoom in.</text>`;
+s+=`<text class="hint" x="24" y="1300">Hover a potion to trace its recipe.</text><text class="hint" x="24" y="1318">Click it to zoom in.</text><text class="hint" x="24" y="1346" font-size="10">Chart layout after the Minecraft Wiki.</text>`;
+$('#bsvg').setAttribute('viewBox','0 0 740 1490');
 const bsvg=$('#bsvg');bsvg.innerHTML=s;
 const brew=$('#brew'),edgesG=$('#edges');
 function trace(id){
@@ -324,29 +331,35 @@ bsvg.addEventListener('pointerover',e=>{const g=e.target.closest('.bx');if(g&&!p
 bsvg.addEventListener('pointerout',e=>{const g=e.target.closest('.bx');if(g&&!pinned&&!g.contains(e.relatedTarget))clear()});
 bsvg.querySelectorAll('.bx').forEach(g=>{g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label','Zoom in on '+N[g.dataset.n].lines.join(' '))});
 /* potion zoom-in */
-const ING={wart:'Nether Wart',gun:'Gunpowder',breath:"Dragon's Breath",carrot:'Golden Carrot',magma:'Magma Cream',rabbit:"Rabbit's Foot",sugar:'Sugar',puffer:'Pufferfish',melon:'Glistering Melon',spider:'Spider Eye',tear:'Ghast Tear',blaze:'Blaze Powder',fse:'Fermented Spider Eye',red:'Redstone',glow:'Glowstone Dust'};
-const FAMOF={nvp:'nv',invp:'inv',firep:'fire',leap2:'leap',leapp:'leap',slowp:'slow',swiftp:'swift',swift2:'swift',wbp:'wb',heal2:'heal',harm2:'harm',poison2:'poison',poisonp:'poison',regen2:'regen',regenp:'regen',str2:'str',strp:'str',weakp:'weak'};
+const ING={wart:'Nether Wart',gun:'Gunpowder',breath:"Dragon's Breath",carrot:'Golden Carrot',magma:'Magma Cream',rabbit:"Rabbit's Foot",sugar:'Sugar',puffer:'Pufferfish',melon:'Glistering Melon Slice',spider:'Spider Eye',tear:'Ghast Tear',blaze:'Blaze Powder',fse:'Fermented Spider Eye',red:'Redstone Dust',glow:'Glowstone Dust',turtle:'Turtle Shell',phantom:'Phantom Membrane',breeze:'Breeze Rod',cobweb:'Cobweb',slimeb:'Slime Block',stone:'Stone'};
+const FAMOF={nvp:'nv',invp:'inv',firep:'fire',leap2:'leap',leapp:'leap',slowp:'slow',slow4:'slow',swiftp:'swift',swift2:'swift',wbp:'wb',heal2:'heal',harm2:'harm',poison2:'poison',poisonp:'poison',regen2:'regen',regenp:'regen',str2:'str',strp:'str',weakp:'weak',turtlep:'turtle',turtle2:'turtle',fallp:'fall'};
 const FAM={
 nv:{e:'See in the dark as if it were noon, and see far more clearly underwater.',use:'Caving without torches, ocean monuments, building at night.',b:'3:00',p:'8:00',fse:'inv'},
 inv:{e:'Mobs can\'t see you unless they bump into you. Armor and held items stay visible, so take them off for full stealth.',use:'Sneaking past mobs, escaping fights, PvP tricks.',b:'3:00',p:'8:00'},
 fire:{e:'Complete immunity to fire, lava and blaze fireballs. You can swim in lava, though you still can\'t see far.',use:'The Nether, fighting blazes and ghasts, recovering items from lava.',b:'3:00',p:'8:00'},
-leap:{e:'Jump about half a block higher per level, and take less fall damage.',use:'Parkour, crossing gaps, climbing without stairs.',b:'3:00',p:'8:00',t:'1:30',fse:'slow'},
-slow:{e:'Slows movement by 15% per level. Most useful thrown at mobs or other players.',use:'Splash at enemies, holding mobs in place.',b:'1:30',p:'4:00'},
+leap:{e:'Jump half a block higher (1¼ blocks with Leaping II) and take less fall damage.',use:'Parkour, crossing gaps, climbing without stairs.',b:'3:00',p:'8:00',t:'1:30',fse:'slow'},
+slow:{e:'Slows movement by 15% per level. Glowstone makes Slowness IV: 60% slower for 20 seconds.',use:'Splash at enemies, holding mobs in place.',b:'1:30',p:'4:00',t:'0:20'},
 swift:{e:'Speeds you up by 20% per level, so Swiftness II is +40%.',use:'Long journeys, escaping, PvP chases.',b:'3:00',p:'8:00',t:'1:30',fse:'slow'},
 wb:{e:'You don\'t lose air underwater, so you can\'t drown.',use:'Ocean monuments, underwater building, shipwreck looting.',b:'3:00',p:'8:00'},
 heal:{e:'Instantly restores 4 health (2 hearts); Healing II restores 8. It hurts undead mobs instead.',use:'Emergency healing, or throw it at zombies and skeletons as a weapon.',b:'instant',t:'instant',fse:'harm'},
 harm:{e:'Instantly deals 6 damage (3 hearts); Harming II deals 12. It heals undead mobs instead.',use:'Splash at players and living mobs; never at the Wither or zombies.',b:'instant',t:'instant'},
-poison:{e:'Drains health over time but never takes you below half a heart. Undead and spiders are immune.',use:'Weakening enemies before a fight.',b:'0:45',p:'1:30',t:'0:21',fse:'harm'},
-regen:{e:'Regains health over time: about one heart every 2.5 s, or every 1.2 s with Regeneration II.',use:'Boss fights, raids, long battles.',b:'0:45',p:'1:30',t:'0:21'},
-str:{e:'Adds 3 melee damage per level (in 1.9+).',use:'Boss fights, raids, PvP.',b:'3:00',p:'8:00',t:'1:30'},
-weak:{e:'Reduces melee damage by 4. The only potion not brewed from an Awkward Potion.',use:'Curing zombie villagers: splash Weakness, then feed them a Golden Apple.',b:'1:30',p:'4:00'}};
+poison:{e:'Drains half a heart every 1.25 s (every 0.6 s with Poison II), but never below half a heart. Undead and spiders are immune.',use:'Weakening enemies before a fight.',b:'0:45',p:'1:30',t:'0:21',fse:'harm'},
+regen:{e:'Heals half a heart every 2.5 s, or every 1.2 s with Regeneration II.',use:'Boss fights, raids, long battles.',b:'0:45',p:'1:30',t:'0:22'},
+str:{e:'Adds 3 melee damage per level.',use:'Boss fights, raids, PvP.',b:'3:00',p:'8:00',t:'1:30'},
+weak:{e:'Reduces melee damage by 4. The only effect potion brewed straight from a Water Bottle.',use:'Curing zombie villagers: splash Weakness, then feed them a Golden Apple.',b:'1:30',p:'4:00'},
+turtle:{e:'Slowness IV and Resistance III together: you barely move but take far less damage. Turtle Master II gives Slowness VI and Resistance IV.',use:'Holding a position in a raid or boss fight.',b:'0:20',p:'0:40',t:'0:20'},
+fall:{e:'Fall slowly and gently, and take no fall damage.',use:'Building tall, exploring mountains and End cities, escaping the void edge.',b:'1:30',p:'4:00'},
+wind:{e:'When you die, you release a wind burst that knocks everything back. Added in 1.21.',use:'A last-resort trick in PvP or near cliffs.',b:'3:00'},
+weave:{e:'When you die, cobwebs spread around you, and you move faster through cobwebs. Added in 1.21.',use:'Trapping whoever beats you; getting through trial chambers.',b:'3:00'},
+ooze:{e:'When you die, two slimes spawn where you fell. Added in 1.21.',use:'Pranks, slime farms and arena tricks.',b:'3:00'},
+infest:{e:'Each time you are hurt there is a 10% chance a silverfish appears. Added in 1.21.',use:'Arena chaos, or splash it at mobs.',b:'3:00'}};
 const BASE={water:'Fill a Glass Bottle from water or a cauldron. Every potion starts here.',awk:'Water Bottle + Nether Wart. It does nothing by itself, but it is the base for almost every effect potion.',splash:'Add Gunpowder to any potion to make it throwable. It affects everything in the splash, with less effect further from the centre.',ling:'Add Dragon\'s Breath to a splash potion. It leaves a cloud that lasts a while (at ¼ of the duration) and can tip arrows.',mund:'Water Bottle + almost any ingredient other than Nether Wart. A dead end with no effect.',thick:'Water Bottle + Glowstone Dust. A dead end with no effect.'};
 const pathTo=id=>{const p=[];let n=id;while(n){p.unshift(n);n=N[n].p}return p};
 const kindOf=id=>id==='splash'?'splash_potion':id==='ling'?'lingering_potion':'potion';
-const titleOf=n=>n.lines.filter(l=>!/^\(/.test(l)).join(' ').replace('Potion of Potion of','Potion of');
+const titleOf=n=>n.lines.filter(l=>!/^\(/.test(l)).join(' ').replace('Potion of Potion of','Potion of').replace('Potion of the ','Potion of the ');
 const lingT=t=>{if(!t||t==='instant')return t;const[m,s]=t.split(':').map(Number),q=Math.round((m*60+s)/4);return `${Math.floor(q/60)}:${String(q%60).padStart(2,'0')}`};
 const potImg=(id,size=32)=>`<img class="pi" src="${potion(kindOf(id),N[id].c)}" width="${size}" height="${size}" alt="">`;
-const ingImg=k=>k?`<img class="pi" src="${TEX['item_'+NAME[k]]}" width="28" height="28" alt="">`:'<span class="pi"></span>';
+const ingImg=k=>k?`<img class="pi" src="${TX(k)}" width="28" height="28" alt="">`:'<span class="pi"></span>';
 function brewLeft(id){const n=N[id],dur=n.lines.find(l=>/^\(/.test(l));
   return `${floaters('°∘○◦•·°∘',12)}${bigItem(potion(kindOf(id),n.c),!['water','awk','mund','thick','splash','ling'].includes(id))}<h2 id="ztitle">${titleOf(n)}</h2><div class="zmeta">${dur?'Duration <b>'+dur.slice(1,-1)+'</b>':(n.hearts?'Instant effect':'No effect')}</div>`}
 function brewRight(id){
@@ -357,7 +370,7 @@ function brewRight(id){
   for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],e=E.find(x=>x.f===a&&x.t===b),k=e&&(e.ing||e.mod);
     h+=`<li style="animation-delay:${i*140}ms">${ingImg(k)}<span>+ ${k?ING[k]:'any other ingredient'}</span><span class="ar">→</span>${potImg(b)}<b>${titleOf(N[b]).replace('Potion of ','')}</b></li>`}
   h+='</ol></section>';
-  if(F){const rows=[['Base',`${ingImg(n.p==='awk'||f===id?null:null)}`,F.b],F.p&&['Extended','red',F.p],F.t&&[f==='slow'?'Level IV':'Level II','glow',F.t]].filter(Boolean);
+  if(F){const rows=[['Base',`${ingImg(n.p==='awk'||f===id?null:null)}`,F.b],F.p&&['Extended','red',F.p],F.t&&[f==='slow'?'Level IV':f==='turtle'?'Level II':'Level II','glow',F.t]].filter(Boolean);
     h+=`<section class="zc zwide"><h3>Every version</h3><div class="scroll"><table class="vt"><thead><tr><th>Version</th><th>Add</th><th>Drink</th><th>Splash</th><th>Lingering</th></tr></thead><tbody>${rows.map(([v,k,t],i)=>`<tr><td>${v}</td><td>${i===0?'—':ingImg(k)+' '+ING[k]}</td><td>${t}</td><td>${t}</td><td>${lingT(t)}</td></tr>`).join('')}</tbody></table></div><p class="small">Splash potions keep the full time at the centre of the splash. Lingering clouds give ¼ of the time.</p></section>`;
     if(F.fse)h+=`<section class="zc"><h3>Corrupts into</h3><p>${ingImg('fse')} Add a Fermented Spider Eye to turn it into <b>${titleOf(N[F.fse])}</b>.</p></section>`}
   h+=`<section class="zc"><h3>Brewing basics</h3><p>1 Blaze Powder fuels 20 brews. Each brew takes 20 seconds and does up to 3 bottles at once.</p></section>`;
