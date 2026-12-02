@@ -119,11 +119,42 @@ function figure(S,view){const c=cv(16,32),x=c.getContext('2d'),P=PART[view];blit
   draw('legs');draw('chest');draw('boots');draw('helmet');return c.toDataURL()}
 const armItem=(arm,p,dye)=>{if(arm==='none')return null;if(arm==='turtle')return p==='helmet'?TEX.item_turtle_helmet:null;const A=ARMS.find(q=>q[0]===arm),n=`item_${A[4]}_${ITN[p]}`;if(!IMG[n])return TEX[n];if(arm!=='leather')return TEX[n];const c=tint(IMG[n],DYES[dye]);const ov=IMG[n+'_overlay'];if(ov)c.getContext('2d').drawImage(ov,0,0);return c.toDataURL()};
 const tplOf=p=>TEX[`item_${p}_armor_trim_smithing_template`];
+// ---- 3D figure: every body part is a box whose six faces come from the skin, armor and trim textures ----
+// s = [width, height, depth] in texels, uv = skin texture corner, pos = box centre (x right, y down, z toward viewer)
+const PARTS=[
+ {k:'head',s:[8,8,8],uv:[0,0],ov:[32,0],pos:[0,4,0],l1:'helmet'},
+ {k:'body',s:[8,12,4],uv:[16,16],ov:[16,32],pos:[0,14,0],l1:'chest',l2:'legs'},
+ {k:'rarm',s:[4,12,4],uv:[40,16],ov:[40,32],pos:[-6,14,0],l1:'chest'},
+ {k:'larm',s:[4,12,4],uv:[32,48],ov:[48,48],pos:[6,14,0],l1:'chest',mirror:[40,16]},
+ {k:'rleg',s:[4,12,4],uv:[0,16],ov:[0,32],pos:[-2,26,0],l1:'boots',l2:'legs'},
+ {k:'lleg',s:[4,12,4],uv:[16,48],ov:[0,48],pos:[2,26,0],l1:'boots',l2:'legs',mirror:[0,16]}];
+const FACES=['front','back','right','left','top','bottom'];
+function faceRect([u,v],[w,h,d],f){return{top:[u+d,v,w,d],bottom:[u+d+w,v,w,d],right:[u,v+d,d,h],front:[u+d,v+d,w,h],left:[u+d+w,v+d,d,h],back:[u+d+w+d,v+d,w,h]}[f]}
+function partFaces(P,S){
+  const out={},armorLayers=[];
+  const add=(piece,n)=>{const st=S[piece];if(!st||st.arm==='none'||(st.arm==='turtle'&&piece!=='helmet'))return;const L=layer(st.arm,n,DYES[st.dye]);if(!L)return;
+    const uv=P.mirror||P.uv;armorLayers.push([L,uv,!!P.mirror]);
+    const tk='trim_'+st.pat+(n===2?'_leggings':'');if(st.pat!=='none'&&IMG[tk])armorLayers.push([recolor(IMG[tk],palFor(st.mat,st.arm)),uv,!!P.mirror])};
+  if(P.l2)add(P.l2,2);if(P.l1)add(P.l1,1);
+  for(const f of FACES){
+    const[,,fw,fh]=faceRect(P.uv,P.s,f),c=cv(fw,fh),x=c.getContext('2d');
+    const draw=(img,uv,mir)=>{let face=f;if(mir&&(f==='left'||f==='right'))face=f==='left'?'right':'left';const[sx,sy]=faceRect(uv,P.s,face);
+      if(mir){x.save();x.translate(fw,0);x.scale(-1,1);x.drawImage(img,sx,sy,fw,fh,0,0,fw,fh);x.restore()}else x.drawImage(img,sx,sy,fw,fh,0,0,fw,fh)};
+    draw(IMG.steve,P.uv,false);draw(IMG.steve,P.ov,false);
+    for(const[img,uv,mir]of armorLayers)draw(img,uv,mir);
+    out[f]=c.toDataURL()}
+  return out}
+const SHADE={front:1,back:.82,right:.88,left:.88,top:1.12,bottom:.6};
+function build3d(S,px){
+  return PARTS.map(P=>{const[w,h,d]=P.s,F=partFaces(P,S),[x,y,z]=P.pos;
+    const tf={front:`translateZ(${d/2*px}px)`,back:`rotateY(180deg) translateZ(${d/2*px}px)`,right:`rotateY(-90deg) translateZ(${w/2*px}px)`,left:`rotateY(90deg) translateZ(${w/2*px}px)`,top:`rotateX(90deg) translateZ(${h/2*px}px)`,bottom:`rotateX(-90deg) translateZ(${h/2*px}px)`};
+    const size=f=>{const[,,fw,fh]=faceRect(P.uv,P.s,f);return[fw*px,fh*px]};
+    return `<div class="v3p" style="transform:translate3d(${x*px}px,${(y-16)*px}px,${z*px}px)">${FACES.map(f=>{const[a,b]=size(f);return `<img src="${F[f]}" alt="" style="width:${a}px;height:${b}px;transform:translate(-50%,-50%) ${tf[f]};filter:brightness(${SHADE[f]})">`}).join('')}</div>`}).join('')}
 if($('#trimmer')){
   const S={};PIECES.forEach(p=>S[p]={arm:'netherite',pat:'silence',mat:'gold',dye:'undyed'});
-  let sel='all',view='front';
+  let sel='all',ang=-25,spin=!RM,drag=null,last=0;
   const T=$('#trimmer');
-  T.innerHTML=`<div class="tt-stage"><div class="tt-fig" id="ttFig"></div><div class="seg2"><button data-view="front" aria-pressed="true">Front</button><button data-view="back" aria-pressed="false">Back</button><button id="ttSpin">↻ Turn around</button><button id="ttRand">Random look</button></div></div>
+  T.innerHTML=`<div class="tt-stage"><div class="v3" id="ttFig" aria-label="3D armor preview. Drag to turn it."><div class="v3fig" id="v3fig"></div></div><p class="v3hint">Drag to turn the figure</p><div class="seg2"><button data-ang="0" aria-pressed="true">Front</button><button data-ang="90" aria-pressed="false">Right side</button><button data-ang="180" aria-pressed="false">Back</button><button data-ang="270" aria-pressed="false">Left side</button><button id="ttSpin" aria-pressed="true">&#8635; Spin</button><button id="ttRand">Random look</button></div></div>
   <div class="tt-ctl"><div class="tt-tabs" id="ttTabs">${[['all','All pieces'],...PIECES.map(p=>[p,PN[p]])].map(([k,l])=>`<button data-sel="${k}" aria-pressed="${k===sel}">${l}</button>`).join('')}</div>
   <h4>Armor</h4><div class="tt-grid" id="ttArm"></div><div id="ttDyeWrap" hidden><h4>Leather colour</h4><div class="tt-grid" id="ttDye"></div></div>
   <h4>Trim pattern</h4><div class="tt-grid" id="ttPat"></div><h4>Trim material</h4><div class="tt-grid" id="ttMat"></div></div>
@@ -131,8 +162,8 @@ if($('#trimmer')){
   const targets=()=>sel==='all'?PIECES:[sel];
   const val=k=>{const v=targets().map(p=>S[p][k]);return v.every(x=>x===v[0])?v[0]:null};
   function render(anim){
-    const u=figure(S,view);$('#ttFig').innerHTML=`<img src="${u}" alt="Armor preview, ${view}">`;
-    if(anim&&!RM)$('#ttFig img').animate([{transform:'scaleX(.2)',opacity:.4},{transform:'none',opacity:1}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'});
+    const fig=$('#v3fig'),px=Math.max(5,Math.min(11,Math.floor($('#ttFig').clientWidth/22)));fig.innerHTML=build3d(S,px);
+    if(anim&&!RM)fig.animate([{opacity:.3},{opacity:1}],{duration:350});
     const a=val('arm'),pt=val('pat'),m=val('mat'),d=val('dye'),pp=sel==='all'?'chest':sel;
     $('#ttArm').innerHTML=ARMS.filter(A=>A[0]!=='turtle'||sel==='helmet'||sel==='all').map(A=>{const ic=A[0]==='none'?null:armItem(A[0],A[0]==='turtle'?'helmet':pp,'undyed');return `<button data-arm="${A[0]}" aria-pressed="${a===A[0]}" title="${A[1]}">${ic?`<img src="${ic}" alt="">`:'<span class="x">✕</span>'}<span>${A[1]}</span></button>`}).join('');
     const anyLeather=targets().some(p=>S[p].arm==='leather');$('#ttDyeWrap').hidden=!anyLeather;
@@ -152,12 +183,21 @@ if($('#trimmer')){
     <p class="small">Extra diamonds for copying templates: <b>${Object.values(uses).reduce((a,n)=>a+(n-1)*7,0)}</b></p></div></div>`:''}`}
   T.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let anim=false;
     if(b.dataset.sel){sel=b.dataset.sel}
-    else if(b.dataset.view){view=b.dataset.view;$$('[data-view]').forEach(x=>x.setAttribute('aria-pressed',x===b));anim=true}
-    else if(b.id==='ttSpin'){view=view==='front'?'back':'front';$$('[data-view]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.view===view));anim=true}
+    else if(b.dataset.ang!==undefined){spin=false;$('#ttSpin').setAttribute('aria-pressed',false);turnTo(+b.dataset.ang);return}
+    else if(b.id==='ttSpin'){spin=!spin;b.setAttribute('aria-pressed',spin);return}
     else if(b.id==='ttRand'){PIECES.forEach(p=>{const A=ARMS.filter(q=>q[0]!=='none'&&(q[0]!=='turtle'||p==='helmet'));S[p]={arm:A[Math.floor(Math.random()*A.length)][0],pat:PATS[Math.floor(Math.random()*PATS.length)],mat:MATS[Math.floor(Math.random()*MATS.length)][0],dye:Object.keys(DYES)[Math.floor(Math.random()*17)]}});anim=true}
     else{for(const k of['arm','pat','mat','dye'])if(b.dataset[k])targets().forEach(p=>{if(k==='arm'&&b.dataset.arm==='turtle'&&p!=='helmet')return;S[p][k]=b.dataset[k]});anim=!!b.dataset.arm}
     render(anim)});
-  render(true);
+  const fig=$('#v3fig'),view=$('#ttFig');
+  const apply=()=>{fig.style.transform=`rotateX(-12deg) rotateY(${ang}deg)`;const a=((Math.round(-ang/90)*90)%360+360)%360;$$('[data-ang]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.ang===a))};
+  const turnTo=a=>{let target=-a;while(target-ang>180)target-=360;while(target-ang<-180)target+=360;const from=ang,t0=performance.now(),T=RM?0:500;
+    const step=t=>{const k=T?Math.min(1,(t-t0)/T):1,e=1-(1-k)**3;ang=from+(target-from)*e;apply();if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+  view.addEventListener('pointerdown',e=>{drag={x:e.clientX,a:ang};spin=false;$('#ttSpin').setAttribute('aria-pressed',false);view.setPointerCapture(e.pointerId);view.classList.add('grab')});
+  view.addEventListener('pointermove',e=>{if(drag){ang=drag.a+(e.clientX-drag.x)*.6;apply()}});
+  const end=()=>{drag=null;view.classList.remove('grab')};view.addEventListener('pointerup',end);view.addEventListener('pointercancel',end);
+  const tick=t=>{if(spin&&!drag)ang-=(t-(last||t))*.02;last=t;if(spin&&!drag)apply();requestAnimationFrame(tick)};requestAnimationFrame(tick);
+  let lastW=0;new ResizeObserver(()=>{const w=view.clientWidth;if(w!==lastW){lastW=w;render(false)}}).observe(view);
+  apply();render(true);
 }
 
 /* =================== home previews =================== */
