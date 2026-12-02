@@ -645,3 +645,18 @@ nav{align-items:center}
 .tt-chip img{width:24px;height:24px;image-rendering:pixelated}
 .t16 .art{background:#4a4a4c}.t17 .art{background:linear-gradient(180deg,#3a2a40,#1d2620 30%,#24401b 75%)}
 @media(max-width:760px){.et-main,.trim-tool #trimmer{grid-template-columns:minmax(0,1fr)}.et-stage,.tt-stage{position:static}.et-items{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+.et-all{margin-top:18px;background:rgba(0,0,0,.25);border:2px solid #2e2e30;padding:14px}
+.et-all h3{margin:0 0 4px;font:700 20px "Pixelify Sans"}
+.ea-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px;margin-top:10px}
+.ea{background:#100010cc;border:2px solid #2a0f5a;padding:8px 10px}
+.ea.curse{border-color:#5a1a1a}
+.ea-n{background:none;border:0;padding:0;color:#55ffff;font:600 16px "Pixelify Sans";cursor:pointer;text-align:left}
+.ea.curse .ea-n{color:#ff5555}
+.ea-n:hover{text-decoration:underline}
+.ea-n small{display:block;color:#a8a8a8;font:12px Inter,sans-serif}
+.ea p{margin:4px 0 6px;font:13px/1.4 Inter,sans-serif;color:#ddd}
+.ea-it{display:flex;flex-wrap:wrap;gap:3px}
+.ea-it button{width:28px;height:28px;background:#8b8b8b;border:0;box-shadow:inset 1px 1px 0 #373737,inset -1px -1px 0 #fff;padding:2px;cursor:pointer}
+.ea-it button:hover{background:#b48cff}
+.ea-it img{width:100%;height:100%;image-rendering:pixelated}

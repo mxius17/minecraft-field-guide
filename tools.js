@@ -12,7 +12,7 @@ const ROMAN=['','I','II','III','IV','V'];
 const EN={protection:[4,1],fire_protection:[4,1],blast_protection:[4,2],projectile_protection:[4,1],respiration:[3,2],aqua_affinity:[1,2],thorns:[3,4],feather_falling:[4,1],depth_strider:[3,2],frost_walker:[2,2],soul_speed:[3,4],swift_sneak:[3,4],
  sharpness:[5,1],smite:[5,1],bane_of_arthropods:[5,1],knockback:[2,1],fire_aspect:[2,2],looting:[3,2],sweeping_edge:[3,2],efficiency:[5,1],silk_touch:[1,4],fortune:[3,2],unbreaking:[3,1],mending:[1,2],
  power:[5,1],punch:[2,2],flame:[1,2],infinity:[1,4],luck_of_the_sea:[3,2],lure:[3,2],loyalty:[3,1],impaling:[5,2],riptide:[3,2],channeling:[1,4],multishot:[1,2],quick_charge:[3,1],piercing:[4,1],
- density:[5,1],breach:[4,2],wind_burst:[3,2],curse_of_binding:[1,4],curse_of_vanishing:[1,4]};
+ density:[5,1],breach:[4,2],wind_burst:[3,2],lunge:[3,2],curse_of_binding:[1,4],curse_of_vanishing:[1,4]};
 const TREASURE=new Set(['mending','frost_walker','soul_speed','swift_sneak','wind_burst','curse_of_binding','curse_of_vanishing']);
 const CONFLICT=[['protection','fire_protection','blast_protection','projectile_protection'],['sharpness','smite','bane_of_arthropods','density','breach'],['depth_strider','frost_walker'],['silk_touch','fortune'],['infinity','mending'],['multishot','piercing'],['riptide','loyalty'],['riptide','channeling']];
 const ARMOR=['protection','fire_protection','blast_protection','projectile_protection','thorns','unbreaking','mending','curse_of_binding','curse_of_vanishing'];
@@ -29,19 +29,31 @@ const ITEMS=[
  ['shovel','Netherite Shovel','item_netherite_shovel',TOOL,{efficiency:5,unbreaking:3,fortune:3,mending:1}],
  ['hoe','Netherite Hoe','item_netherite_hoe',TOOL,{efficiency:5,unbreaking:3,fortune:3,mending:1}],
  ['mace','Mace','item_mace',['density','breach','wind_burst','smite','bane_of_arthropods','fire_aspect','unbreaking','mending','curse_of_vanishing'],{density:5,unbreaking:3,wind_burst:3,fire_aspect:2,mending:1}],
+ ['spear','Netherite Spear','item_netherite_spear',['sharpness','smite','bane_of_arthropods','knockback','fire_aspect','looting','lunge','unbreaking','mending','curse_of_vanishing'],{sharpness:5,lunge:3,fire_aspect:2,looting:3,unbreaking:3,mending:1}],
  ['trident','Trident','item_trident',['loyalty','riptide','channeling','impaling','unbreaking','mending','curse_of_vanishing'],{loyalty:3,channeling:1,impaling:5,unbreaking:3,mending:1}],
  ['bow','Bow','item_bow',['power','punch','flame','infinity','unbreaking','mending','curse_of_vanishing'],{power:5,punch:2,flame:1,unbreaking:3,mending:1}],
  ['crossbow','Crossbow','item_crossbow_standby',['multishot','piercing','quick_charge','unbreaking','mending','curse_of_vanishing'],{piercing:4,quick_charge:3,unbreaking:3,mending:1}],
  ['rod','Fishing Rod','item_fishing_rod',['lure','luck_of_the_sea','unbreaking','mending','curse_of_vanishing'],{lure:3,luck_of_the_sea:3,unbreaking:3,mending:1}],
  ['shield','Shield','shield',['unbreaking','mending','curse_of_vanishing'],{unbreaking:3,mending:1}],
  ['shears','Shears','item_shears',['efficiency','unbreaking','mending','curse_of_vanishing'],{efficiency:5,unbreaking:3,mending:1}],
- ['flint','Flint and Steel','item_flint_and_steel',['unbreaking','mending','curse_of_vanishing'],{unbreaking:3,mending:1}]];
+ ['flint','Flint and Steel','item_flint_and_steel',['unbreaking','mending','curse_of_vanishing'],{unbreaking:3,mending:1}],
+ ['turtle','Turtle Shell','item_turtle_helmet',[...ARMOR,'respiration','aqua_affinity'],{protection:4,unbreaking:3,respiration:3,aqua_affinity:1,mending:1}],
+ ['brush','Brush','item_brush',['unbreaking','mending','curse_of_vanishing'],{unbreaking:3,mending:1}],
+ ['carrot','Carrot on a Stick','item_carrot_on_a_stick',['unbreaking','mending','curse_of_vanishing'],{unbreaking:3,mending:1}],
+ ['fungus','Warped Fungus on a Stick','item_warped_fungus_on_a_stick',['unbreaking','mending','curse_of_vanishing'],{unbreaking:3,mending:1}],
+ ['compass','Compass','item_compass_16',['curse_of_vanishing'],{}],
+ ['pumpkin','Carved Pumpkin','block_carved_pumpkin',['curse_of_binding','curse_of_vanishing'],{}]];
+ITEMS.unshift(['book','Enchanted Book','item_enchanted_book',Object.keys(EN),{mending:1,unbreaking:3}]);
+const DESC={protection:'Less damage from almost everything.',fire_protection:'Less fire damage and shorter burning.',blast_protection:'Less explosion damage and knockback.',projectile_protection:'Less damage from arrows and other projectiles.',respiration:'Breathe longer underwater.',aqua_affinity:'Mine at normal speed underwater.',thorns:'Hurts attackers when they hit you.',feather_falling:'Less fall damage.',depth_strider:'Walk faster underwater.',frost_walker:'Freezes water into ice as you walk.',soul_speed:'Run faster on soul sand and soul soil.',swift_sneak:'Move faster while sneaking.',
+ sharpness:'Extra damage to every mob.',smite:'Extra damage to undead.',bane_of_arthropods:'Extra damage to spiders, bees and other arthropods.',knockback:'Pushes targets further.',fire_aspect:'Sets targets on fire.',looting:'More mob drops.',sweeping_edge:'Stronger sweep attacks.',efficiency:'Mines faster.',silk_touch:'Blocks drop themselves.',fortune:'More drops from ores and crops.',unbreaking:'Uses durability less often.',mending:'XP repairs the item.',
+ power:'More arrow damage.',punch:'More arrow knockback.',flame:'Arrows set targets on fire.',infinity:'Shooting doesn\'t use arrows.',luck_of_the_sea:'Better fishing treasure.',lure:'Fish bite sooner.',loyalty:'The trident flies back to you.',impaling:'Extra damage to sea mobs.',riptide:'Launches you with the trident in water or rain.',channeling:'Calls lightning during thunderstorms.',multishot:'Fires three arrows at once.',quick_charge:'Loads the crossbow faster.',piercing:'Arrows pass through mobs.',
+ density:'More smash damage per block fallen.',breach:'Ignores part of the target\'s armor.',wind_burst:'Launches you up after a smash.',lunge:'Spear attacks lunge you forward. New in 1.21.11.',curse_of_binding:'Can\'t be taken off once worn.',curse_of_vanishing:'Disappears when you die.'};
 const shieldURL=()=>{const c=cv(22,22);c.getContext('2d').drawImage(IMG.shield,1,1,12,22,5,0,12,22);return c.toDataURL()};
 const iconOf=it=>it[2]==='shield'?shieldURL():TEX[it[2]];
 const conflictsWith=(e,set)=>Object.keys(set).filter(o=>o!==e&&CONFLICT.some(g=>g.includes(e)&&g.includes(o)));
 // cheapest anvil order: search every way of merging the books, keeping each step under 40 levels
 function plan(books){
-  const n=books.length,IT=1<<n,FULL=(1<<(n+1))-1,val=new Array(FULL+1).fill(0),pen=w=>2**w-1,pc=x=>{let c=0;while(x){c+=x&1;x>>=1}return c};
+  if(books.length>10)return 'many';const n=books.length,IT=1<<n,FULL=(1<<(n+1))-1,val=new Array(FULL+1).fill(0),pen=w=>2**w-1,pc=x=>{let c=0;while(x){c+=x&1;x>>=1}return c};
   for(let m=0;m<=FULL;m++)for(let i=0;i<n;i++)if(m&(1<<i))val[m]+=books[i].l*EN[books[i].n][1];
   const best=[];for(let i=0;i<n;i++)best[1<<i]={0:{c:0}};best[IT]={0:{c:0}};
   const masks=[...Array(FULL+1).keys()].filter(m=>pc(m)>1).sort((a,b)=>pc(a)-pc(b));
@@ -59,7 +71,7 @@ if($('#enchanter')){
   T.innerHTML=`<div class="et-items" id="etItems" role="listbox" aria-label="Item">${ITEMS.map(it=>`<button role="option" data-it="${it[0]}" title="${it[1]}" aria-label="${it[1]}"><img src="${iconOf(it)}" alt=""></button>`).join('')}</div>
   <div class="et-main"><div class="et-stage"><div class="et-big" id="etBig"></div><div class="tooltip" id="etTip"></div></div>
   <div class="et-list"><div class="et-bar"><h3>Enchantments</h3><div><button class="chip" id="etBest">Best set</button> <button class="chip" id="etClear">Clear</button></div></div><div id="etRows"></div></div></div>
-  <div class="et-anvil" id="etAnvil"></div>`;
+  <div class="et-anvil" id="etAnvil"></div><div class="et-all" id="etAll"></div>`;
   const glint=u=>`<i class="gl" style="-webkit-mask-image:url(${u});mask-image:url(${u})"></i>`;
   function render(anim){
     const u=iconOf(cur),has=Object.keys(set).length;
@@ -71,11 +83,17 @@ if($('#enchanter')){
     const books=Object.entries(set).map(([n,l])=>({n,l}));
     if(books.length<2){$('#etAnvil').innerHTML=`<h3>Anvil order</h3><p>${books.length?'One book goes straight onto the item.':'Pick some enchantments to see the cheapest anvil order.'}</p>${books.length?`<div class="tot"><span>Cost</span><span>${books[0].l*EN[books[0].n][1]} levels</span></div>`:''}`;return}
     const P=plan(books);
+    if(P==='many'){$('#etAnvil').innerHTML=`<h3>Anvil order</h3><div class="zwarn">That's ${books.length} enchantments. No real item can hold that many without a step going over the 40-level limit. Pick fewer to see a plan.</div>`;return}
     $('#etAnvil').innerHTML=`<h3>Cheapest anvil order</h3><p>Start from an unenchanted item and one book per enchantment. Every step stays under the 40-level “Too Expensive!” limit.</p>${P?`<ol>${P.steps.map((s,i)=>`<li style="animation-delay:${i*90}ms"><span>${s.item?`<b>${cur[1]}</b>${s.tn.length?' ('+s.tn.join(', ')+')':''}`:`<b>Book</b> ${s.tn.join(' + ')}`} + <b>Book</b> ${s.sn.join(' + ')}</span><span class="c ${s.step>30?'hi':''}">${s.step} lvl</span></li>`).join('')}</ol><div class="tot"><span>Total</span><span>${P.total} levels</span></div>`:`<div class="zwarn">Too Expensive! No order keeps every step under 40 levels. Remove an enchantment or get some from the enchanting table first.</div>`}`}
   $('#etItems').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=ITEMS.find(i=>i[0]===b.dataset.it);set={...cur[4]};render(true)});
   $('#etRows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const l=+b.dataset.l;if(l)set[b.dataset.e]=l;else delete set[b.dataset.e];render(false)});
   $('#etBest').addEventListener('click',()=>{set={...cur[4]};render(true)});
   $('#etClear').addEventListener('click',()=>{set={};render(false)});
+  // reference list of every enchantment in the game
+  const takers=e=>ITEMS.filter(it=>it[0]!=='book'&&it[3].includes(e));
+  $('#etAll').innerHTML=`<h3>All ${Object.keys(EN).length} enchantments</h3><p class="small">Every enchantment in Java 1.21.11. Click a name to try it on a book, or an item to try it there.</p><div class="ea-grid">${Object.keys(EN).sort().map(e=>`<div class="ea${e.startsWith('curse')?' curse':''}"><button class="ea-n" data-try="${e}">${cap(e)} <small>${EN[e][0]>1?'max '+ROMAN[EN[e][0]]:'one level'}${TREASURE.has(e)?' · treasure':''}</small></button><p>${DESC[e]}</p><div class="ea-it">${takers(e).map(it=>`<button data-tryit="${it[0]}" data-e="${e}" title="${it[1]}"><img src="${iconOf(it)}" alt="${it[1]}"></button>`).join('')}</div></div>`).join('')}</div>`;
+  $('#etAll').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const en=b.dataset.try||b.dataset.e;
+    cur=ITEMS.find(i=>i[0]===(b.dataset.tryit||'book'));set={};set[en]=EN[en][0];render(true);$('#enchanter').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
   render(true);
 }
 
