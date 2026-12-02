@@ -227,7 +227,7 @@ function groups(list,side){const G={};list.forEach(e=>{(G[e.k]=G[e.k]||[]).push(
   return['m','c','d','f','u'].filter(k=>G[k]).map(k=>{const seen=new Set();const items=G[k].filter(e=>{const o=side==='in'?e.s:e.t,key=o+(e.alt?'alt':'');if(seen.has(o)||(e.alt&&e.alt.some(a=>seen.has(a))))return false;seen.add(o);return true});
     return `<div class="wgrp"><h4><i style="background:${ZC[k]}"></i>${(side==='in'?VERB_IN:VERB_OUT)[k]}</h4><div class="wsls">${items.map(e=>slot(side==='in'?e.s:e.t,{c:ZC[k],n:side==='in'?e.n:0,alt:side==='in'?e.alt:null})).join('')}</div></div>`}).join('')}
 function mini(id){const n=N[id],ins=[...new Map(n.in.map(e=>[e.s,e])).values()].slice(0,9),outs=[...new Map(n.out.map(e=>[e.t,e])).values()].slice(0,9);
-  const w=520,h=Math.max(ins.length,outs.length,1)*46+20,cy=h/2,col=(arr,x)=>arr.map((e,i)=>({e,x,y:h/2+(i-(arr.length-1)/2)*46}));
+  const w=innerWidth<600?340:520,h=Math.max(ins.length,outs.length,1)*46+20,cy=h/2,col=(arr,x)=>arr.map((e,i)=>({e,x,y:h/2+(i-(arr.length-1)/2)*46}));
   const L=col(ins,40),Rr=col(outs,w-40);
   const link=(a,b,k,i)=>`<path d="M${a.x} ${a.y}C${(a.x+b.x)/2} ${a.y} ${(a.x+b.x)/2} ${b.y} ${b.x} ${b.y}" stroke="${ZC[k]}" style="animation-delay:${i*60}ms"/>`;
   const ico=(nid,x,y,big)=>{const s=big?56:32;return `<g class="mi${big?' me':''}" data-go="${big?'':nid}"><rect x="${x-s/2-4}" y="${y-s/2-4}" width="${s+8}" height="${s+8}"/><image href="${TX(nid)}" x="${x-s/2}" y="${y-s/2}" width="${s}" height="${s}"><title>${name(nid)}</title></image></g>`};

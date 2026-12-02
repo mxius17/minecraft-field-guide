@@ -713,7 +713,8 @@ nav{align-items:center}
 @media(max-width:760px){.wsvg{min-width:1100px}.whint{display:none}}
 .zoom.t-web{--zbg:radial-gradient(circle at 21% 44%,#a5a5a5 0%,#777 50%,#4a4a4a 100%);--zink:#fff;--zcard:rgba(28,28,28,.86);--zline:#555;--zmut:#e6e6e6;--zsh:#000;--zfl:#fff;--zglow:#f2cf18}
 .t-web .znav button{background:#222e;border-color:#f2cf18}
-.t-web .zbig{background:#3d3d3d;border:6px solid #1b1b1b;box-sizing:border-box;padding:12%}
+.t-web .zbig{background:#3d3d3d;border:6px solid #1b1b1b;box-sizing:border-box;padding:0;display:grid;place-items:center}
+.t-web .zbig img{width:76%;height:76%}
 .wgrp{margin-top:10px}
 .wgrp h4{margin:0 0 6px;font:600 14px Inter,system-ui,sans-serif;display:flex;align-items:center;gap:7px;color:var(--zmut)}
 .wgrp h4 i{width:12px;height:12px;border-radius:2px;display:inline-block;border:1px solid #fff6}
@@ -734,3 +735,31 @@ nav{align-items:center}
 .wtree li{margin:6px 0}
 .wtree .wsl{padding:2px 8px 2px 2px}.wtree .wsl img{width:22px;height:22px}
 .t18 .art{background:#8c8c8c}
+
+/* Zoom-ins on tablets, phones and short landscape screens: stack the item above its details */
+@media (max-width:900px),(max-height:560px) and (max-width:1200px){
+  .zoom{display:block;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .zleft{min-height:0;padding:76px 16px 12px;justify-content:flex-start}
+  .zbig{width:min(44vw,34vh,240px)}
+  .zoom .zbig.shape{width:min(86vw,calc(34vh * var(--ar)),560px)}
+  .t-trim .zbig{width:min(34vw,26vh,150px)}
+  .zleft h2{font-size:clamp(26px,6vw,36px);margin-top:14px}
+  .zmeta{max-width:46ch}
+  .zright{overflow:visible;min-height:0;padding:10px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+  .zgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+  .znav{position:fixed}
+  .zlist{display:none}
+  .zfloat{display:none}
+}
+@media (max-width:560px){
+  .znav .lbl{display:none}
+  .zleft{padding-top:70px}
+  .zh{font-size:21px}
+  .zc{padding:10px 12px}
+  .zsub{display:block;margin-top:2px}
+}
+@media (max-height:560px) and (min-width:561px) and (max-width:1200px){
+  .zleft{flex-direction:row;gap:20px;justify-content:center;text-align:left;padding:64px 24px 8px}
+  .zleft h2{margin-top:0}
+  .zbig{width:min(28vh,160px)}
+}
