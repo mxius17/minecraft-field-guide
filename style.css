@@ -680,13 +680,13 @@ nav{align-items:center}
 .wfoot{max-width:1000px;margin:8px auto 0;font:12px Inter,system-ui,sans-serif;color:#888}
 .wscroll{overflow-x:auto}
 .wsvg{display:block;width:100%;height:auto}
-.wh{font:700 27px "Times New Roman",Times,serif;fill:#000}
-.wkt{font:700 8.5px "Times New Roman",Times,serif;fill:#000}
-.wkey text{font:700 8.5px "Times New Roman",Times,serif;fill:#000}
+.wh{font:700 37px "Times New Roman",Times,serif;fill:#000}
+.wkt{font:700 11.5px "Times New Roman",Times,serif;fill:#000}
+.wkey text{font:700 11.5px "Times New Roman",Times,serif;fill:#000}
 .kb{cursor:pointer;outline:none}.kb rect{fill:transparent;transition:fill .2s}
 .kb:hover rect,.kb:focus-visible rect{fill:rgba(255,255,255,.3)}
 .kb[aria-pressed=false]{opacity:.35}.kb[aria-pressed=false] text{text-decoration:line-through}
-.wedges path{fill:none;stroke-width:1.05;stroke-linecap:round;stroke-linejoin:round;transition:opacity .25s,stroke-width .25s}
+.wedges path{fill:none;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;transition:opacity .25s,stroke-width .25s}
 .intro .wedges path{stroke-dasharray:1;stroke-dashoffset:1;animation:wdraw 1.1s ease-out forwards}
 @keyframes wdraw{to{stroke-dashoffset:0}}
 .no-u .wedges [data-k=u],.no-c .wedges [data-k=c],.no-m .wedges [data-k=m],.no-d .wedges [data-k=d],.no-f .wedges [data-k=f]{opacity:0!important}
@@ -698,8 +698,8 @@ nav{align-items:center}
 .wn:hover,.wn:focus-visible,.wn.on{transform:scale(1.25)}
 .wn:hover .wt,.wn:focus-visible .wt,.wn.on .wt{stroke:#fff36b;stroke-width:1.4;fill:#a3a3a3}
 .tracing .wedges path{opacity:.18}
-.tracing .wedges path.on{opacity:1;stroke-width:1.8;stroke-dasharray:3 2;animation:wflow .5s linear infinite;filter:drop-shadow(0 0 1.2px #fff6a0)}
-@keyframes wflow{to{stroke-dashoffset:-5}}
+.tracing .wedges path.on{opacity:1;stroke-width:2.2;stroke-dasharray:4 3;animation:wflow .5s linear infinite;filter:drop-shadow(0 0 1.2px #fff6a0)}
+@keyframes wflow{to{stroke-dashoffset:-7}}
 .tracing .wn:not(.on){opacity:.55}
 .wn.ping .wt{animation:wping 1.4s 2}
 @keyframes wping{50%{fill:#ffe36b;stroke:#fff;stroke-width:3}}
@@ -710,7 +710,7 @@ nav{align-items:center}
 .wposter.zooming .wn.zt{transform:none}
 .wsl.off{cursor:default;opacity:.85}
 .zsub{font:14px Inter,system-ui,sans-serif;color:var(--zmut);font-weight:400}
-@media(max-width:760px){.wsvg{min-width:900px}.whint{display:none}}
+@media(max-width:760px){.wsvg{min-width:1100px}.whint{display:none}}
 .zoom.t-web{--zbg:radial-gradient(circle at 21% 44%,#a5a5a5 0%,#777 50%,#4a4a4a 100%);--zink:#fff;--zcard:rgba(28,28,28,.86);--zline:#555;--zmut:#e6e6e6;--zsh:#000;--zfl:#fff;--zglow:#f2cf18}
 .t-web .znav button{background:#222e;border-color:#f2cf18}
 .t-web .zbig{background:#3d3d3d;border:6px solid #1b1b1b;box-sizing:border-box;padding:12%}

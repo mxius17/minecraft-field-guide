@@ -84,7 +84,7 @@ for(const[t,a]of Object.entries(ARM)){R['leather_'+t]=`m:leather*${a}`;R['nether
 ['pickaxe','axe','sword'].forEach(t=>R['netherite_'+t]=`c:diamond_${t},netherite_ingot,netherite_upgrade_smithing_template,smithing_table`);
 
 // where raw materials come from
-const WHERE={mycelium:'Mushroom fields',mooshroom:'Mushroom fields',cave_spider:'Abandoned mineshafts',ender_dragon:'The End',end_portal_frame:'Strongholds',lily_pad:'Swamps',fern:'Taiga and jungles',vine:'Jungles and swamps',cobweb:'Mineshafts and woodland mansions',dirt:'Almost everywhere',magma_cube:'Nether fortresses and basalt deltas',villager:'Villages',oak_log:'Forests',spruce_log:'Taiga',birch_log:'Birch forests',jungle_log:'Jungles',chainmail_chestplate:'Trading with armorers',water:'Oceans, rivers and lakes',dragon_egg:'On the exit portal after the dragon fight',cow:'Grassy biomes',pig:'Grassy biomes',sheep:'Grassy biomes',chicken:'Grassy biomes',zombie:'Darkness, anywhere',skeleton:'Darkness, anywhere',creeper:'Darkness, anywhere',spider:'Darkness, anywhere',
+const WHERE={ice:'Frozen oceans and snowy biomes',spruce_sapling:'Drops from spruce leaves in taiga',short_grass:'Almost every grassy biome',mycelium:'Mushroom fields',mooshroom:'Mushroom fields',cave_spider:'Abandoned mineshafts',ender_dragon:'The End',end_portal_frame:'Strongholds',lily_pad:'Swamps',fern:'Taiga and jungles',vine:'Jungles and swamps',cobweb:'Mineshafts and woodland mansions',dirt:'Almost everywhere',magma_cube:'Nether fortresses and basalt deltas',villager:'Villages',oak_log:'Forests',spruce_log:'Taiga',birch_log:'Birch forests',jungle_log:'Jungles',chainmail_chestplate:'Trading with armorers',water:'Oceans, rivers and lakes',dragon_egg:'On the exit portal after the dragon fight',cow:'Grassy biomes',pig:'Grassy biomes',sheep:'Grassy biomes',chicken:'Grassy biomes',zombie:'Darkness, anywhere',skeleton:'Darkness, anywhere',creeper:'Darkness, anywhere',spider:'Darkness, anywhere',
  enderman:'Darkness in every dimension, lots in the End',slime:'Swamps at night and slime chunks below Y 40',squid:'Rivers and oceans',witch:'Swamp huts and darkness',guardian:'Ocean monuments',bee_nest:'Birch, plains and meadow trees',
  zombified_piglin:'Nether wastes',ghast:'Nether wastes and soul sand valleys',blaze:'Nether fortresses',wither_skeleton:'Nether fortresses',grass_block:'Almost every overworld biome',
  cocoa_beans:'Jungle trees',carrot:'Village farms and zombie drops',potato:'Village farms and zombie drops',beetroot:'Village farms',brown_mushroom:'Dark places and swamps',red_mushroom:'Dark places and swamps',
@@ -94,8 +94,8 @@ const WHERE={mycelium:'Mushroom fields',mooshroom:'Mushroom fields',cave_spider:
  netherrack:'Everywhere in the Nether',nether_quartz_ore:'Everywhere in the Nether',soul_sand:'Soul sand valleys and fortresses',ancient_debris:'The Nether, best at Y 15',
  end_stone:'The End',saddle:'Chests, fishing and trading',name_tag:'Chests, fishing and trading',bell:'Villages',dandelion:'Grassy biomes',cornflower:'Plains, meadows and flower forests',cactus:'Deserts and badlands',
  stone:'Everywhere underground',glowstone:'Hanging from the Nether ceiling',netherite_upgrade_smithing_template:'Bastion remnants',elytra:'End city ships',oak_sapling:'Drops from oak leaves'};
-const MOBS=new Set(['cave_spider','mooshroom','magma_cube','villager','cow','pig','sheep','chicken','zombie','skeleton','creeper','spider','enderman','slime','squid','witch','iron_golem','guardian','zombified_piglin','ghast','blaze','wither_skeleton','wither']);
-const ALIAS={mycelium:'block_mycelium_side',ender_dragon:'block_dragon_egg',stone_stairs:'block_cobblestone',stone_slab:'block_smooth_stone',oak_stairs:'block_oak_planks',oak_fence:'block_oak_planks',oak_pressure_plate:'block_oak_planks',stone_pressure_plate:'block_stone',spruce_log:'block_spruce_log',birch_log:'block_birch_log',jungle_log:'block_jungle_log',end_portal_frame:'block_end_portal_frame_top',raw_chicken:'item_chicken',grass_block:'block_grass_block_side',clock:'item_clock_00',compass:'item_compass_16',melon:'block_melon_side',pumpkin:'block_pumpkin_side',
+const MOBS=new Set(['ender_dragon','cave_spider','mooshroom','magma_cube','villager','cow','pig','sheep','chicken','zombie','skeleton','creeper','spider','enderman','slime','squid','witch','iron_golem','guardian','zombified_piglin','ghast','blaze','wither_skeleton','wither']);
+const ALIAS={mycelium:'block_mycelium_side',brown_mushroom_block:'block_mushroom_stem',oak_slab:'block_oak_planks',stone_stairs:'block_cobblestone',stone_slab:'block_smooth_stone_slab_side',oak_stairs:'block_oak_planks',oak_fence:'block_oak_planks',oak_pressure_plate:'block_oak_planks',stone_pressure_plate:'block_stone',spruce_log:'block_spruce_log',birch_log:'block_birch_log',jungle_log:'block_jungle_log',end_portal_frame:'block_end_portal_frame_side',raw_chicken:'item_chicken',grass_block:'block_grass_block_side',clock:'item_clock_00',compass:'item_compass_16',melon:'block_melon_side',pumpkin:'block_pumpkin_side',
  carved_pumpkin:'block_carved_pumpkin',jack_o_lantern:'block_jack_o_lantern',tnt:'block_tnt_side',cactus:'block_cactus_side',glass_pane:'block_glass',hay_block:'block_hay_block_side',
  jukebox:'block_jukebox_top',enchanting_table:'block_enchanting_table_top',anvil:'block_anvil_top',furnace:'block_furnace_front',crafting_table:'block_crafting_table_front',chest:'face_chest',
  piston:'block_piston_top',sticky_piston:'block_piston_top_sticky',observer:'block_observer_front',dispenser:'block_dispenser_front',dropper:'block_dropper_front',redstone_lamp:'block_redstone_lamp_on',
@@ -108,22 +108,28 @@ const POT={water_bottle:['potion','#385dc6'],awkward_potion:['potion','#385dc6']
 const LABEL={tnt:'TNT',oak_sign:'Oak Sign',jack_o_lantern:"Jack o'Lantern",netherite_upgrade_smithing_template:'Netherite Upgrade Template',white_wool:'Wool',water_bottle:'Water Bottle',
  splash_potion_of_healing:'Splash Potion of Healing',lapis_lazuli:'Lapis Lazuli',nether_quartz_ore:'Nether Quartz Ore',quartz:'Nether Quartz',snow:'Snow Block',carrot_on_a_stick:'Carrot on a Stick'};
 const cache={};
-const TINT={fern:['block_fern','#59ae30'],vine:['block_vine','#59ae30'],lily_pad:['block_lily_pad','#208030'],water:['block_water_still','#3f76e4']};
+const TINT={short_grass:['block_short_grass','#59ae30'],fern:['block_fern','#59ae30'],vine:['block_vine','#59ae30'],lily_pad:['block_lily_pad','#208030'],water:['block_water_still','#3f76e4']};
 function tinted(k,col){const c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d');x.drawImage(IMG[k],0,0,16,16,0,0,16,16);x.globalCompositeOperation='multiply';x.fillStyle=col;x.fillRect(0,0,16,16);x.globalCompositeOperation='destination-in';x.drawImage(IMG[k],0,0,16,16,0,0,16,16);return c.toDataURL()}
 const leavesC=()=>{const c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d');x.drawImage(IMG.block_oak_leaves,0,0);x.globalCompositeOperation='multiply';x.fillStyle='#59ae30';x.fillRect(0,0,16,16);x.globalCompositeOperation='destination-in';x.drawImage(IMG.block_oak_leaves,0,0);return c};const leaves=()=>leavesC().toDataURL();
-const FLAT=new Set(['cobweb','iron_bars','fern','vine','lily_pad','oak_fence','oak_pressure_plate','stone_pressure_plate','end_portal_frame','oak_sapling','torch','redstone_torch','lever','ladder','rail','powered_rail','detector_rail','activator_rail','tripwire_hook','dandelion','poppy','cornflower','brown_mushroom','red_mushroom','glass_pane','daylight_detector']);
+const SLAB=new Set(['stone_slab','oak_slab']);
+const FLAT=new Set(['cobweb','iron_bars','fern','vine','lily_pad','short_grass','spruce_sapling','oak_fence','oak_pressure_plate','stone_pressure_plate','oak_sapling','torch','redstone_torch','lever','ladder','rail','powered_rail','detector_rail','activator_rail','tripwire_hook','dandelion','poppy','cornflower','brown_mushroom','red_mushroom','glass_pane','daylight_detector']);
 const CUBE=new Set(['oak_leaves']);
-const TOPS={mycelium:'block_mycelium_top',spruce_log:'block_spruce_log',grass_block:'grass_top',oak_log:'block_oak_log',hay_block:'block_hay_block_side',pumpkin:'block_pumpkin_side',carved_pumpkin:'block_pumpkin_side',jack_o_lantern:'block_pumpkin_side',melon:'block_melon_side',tnt:'block_tnt_side',crafting_table:'block_oak_planks',furnace:'block_smooth_stone',blast_furnace:'block_smooth_stone',smoker:'block_smooth_stone',dispenser:'block_cobblestone',dropper:'block_cobblestone',observer:'block_cobblestone',piston:'block_piston_top',sticky_piston:'block_piston_top_sticky',bookshelf:'block_oak_planks',jukebox:'block_jukebox_top',bee_nest:'block_bee_nest_front',quartz_block:'block_quartz_block_side',loom:'block_loom_top',cartography_table:'block_cartography_table_top',fletching_table:'block_fletching_table_top',barrel:'block_barrel_top',composter:'block_composter_top',lectern:'block_lectern_top',stonecutter:'block_stonecutter_top',enchanting_table:'block_enchanting_table_top'};
+const TOPS={end_portal_frame:'block_end_portal_frame_top',stone_slab:'block_smooth_stone',mycelium:'block_mycelium_top',spruce_log:'block_spruce_log',grass_block:'grass_top',oak_log:'block_oak_log',hay_block:'block_hay_block_side',pumpkin:'block_pumpkin_side',carved_pumpkin:'block_pumpkin_side',jack_o_lantern:'block_pumpkin_side',melon:'block_melon_side',tnt:'block_tnt_side',crafting_table:'block_oak_planks',furnace:'block_smooth_stone',blast_furnace:'block_smooth_stone',smoker:'block_smooth_stone',dispenser:'block_cobblestone',dropper:'block_cobblestone',observer:'block_cobblestone',piston:'block_piston_top',sticky_piston:'block_piston_top_sticky',bookshelf:'block_oak_planks',jukebox:'block_jukebox_top',bee_nest:'block_bee_nest_front',quartz_block:'block_quartz_block_side',loom:'block_loom_top',cartography_table:'block_cartography_table_top',fletching_table:'block_fletching_table_top',barrel:'block_barrel_top',composter:'block_composter_top',lectern:'block_lectern_top',stonecutter:'block_stonecutter_top',enchanting_table:'block_enchanting_table_top'};
 const loadImg=u=>{const i=new Image();i.src=u;return i};
 function cube(id,u){const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');x.imageSmoothingEnabled=false;
   const side=id==='piston'||id==='sticky_piston'?IMG.block_piston_side:id==='grass_block'?IMG.block_grass_block_side:id==='enchanting_table'?IMG.block_obsidian:(IMG[ALIAS[id]]||IMG['block_'+id]||loadImg(u));
   let top=TOPS[id]==='grass_top'?(()=>{const t=document.createElement('canvas');t.width=t.height=16;const g=t.getContext('2d');g.drawImage(IMG.block_grass_block_top,0,0);g.globalCompositeOperation='multiply';g.fillStyle='#79c05a';g.fillRect(0,0,16,16);return t})():(IMG[TOPS[id]]||side);
   if(id==='oak_leaves')top=leavesC();
   const face=(img,m,shade)=>{x.setTransform(...m);x.drawImage(img,0,0,16,16);x.globalCompositeOperation='source-atop';x.fillStyle=`rgba(0,0,0,${shade})`;x.fillRect(0,0,16,16);x.globalCompositeOperation='source-over'};
+  if(SLAB.has(id)){const o=8,half=(img,m,shade)=>{x.setTransform(...m);x.drawImage(img,0,8,16,8,0,0,16,8);x.globalCompositeOperation='source-atop';x.fillStyle=`rgba(0,0,0,${shade})`;x.fillRect(0,0,16,8);x.globalCompositeOperation='source-over'};
+    face(top,[1,.5,-1,.5,16,o],0);half(side,[1,.5,0,1,0,8+o],.22);half(side,[1,-.5,0,1,16,16+o],.4);return c.toDataURL()}
   face(top,[1,.5,-1,.5,16,0],0);face(id==='oak_leaves'?top:side,[1,.5,0,1,0,8],.22);face(id==='oak_leaves'?top:side,[1,-.5,0,1,16,16],.4);
   return c.toDataURL()}
+function fence(){const c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d'),t=IMG.block_oak_planks;x.imageSmoothingEnabled=false;
+  [[2,1,4,15],[10,1,4,15],[0,4,16,2],[0,10,16,2]].forEach(([a,b,w,h])=>x.drawImage(t,a,b,w,h,a,b,w,h));x.fillStyle='rgba(0,0,0,.25)';x.fillRect(0,6,16,1);x.fillRect(0,12,16,1);return c.toDataURL()}
 function TX(id){if(cache[id])return cache[id];let u;
   if(POT[id])u=potion(...POT[id]);else if(id==='oak_leaves')u=leaves();else if(TINT[id])u=tinted(...TINT[id]);
+  else if(id==='oak_fence')u=fence();
   else if(/^leather_(helmet|chestplate|leggings|boots)$/.test(id)){const c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d'),img=IMG['item_'+id];x.drawImage(img,0,0);x.globalCompositeOperation='multiply';x.fillStyle='#a06540';x.fillRect(0,0,16,16);x.globalCompositeOperation='destination-in';x.drawImage(img,0,0);x.globalCompositeOperation='source-over';if(IMG['item_'+id+'_overlay'])x.drawImage(IMG['item_'+id+'_overlay'],0,0);u=c.toDataURL()}
   else u=TEX[ALIAS[id]]||(MOBS.has(id)&&TEX['face_'+id])||TEX['item_'+id]||TEX['block_'+id]||TEX['block_'+id+'_side']||TEX['block_'+id+'_front'];
   const bk=ALIAS[id]||'block_'+id;
@@ -136,7 +142,7 @@ const CW=46,CH=36,TS=28,X0=30,Y0=134;
 const N={},ORDER=[];
 CLUSTERS.forEach(([cl,gx,gy,rows])=>rows.forEach((r,ry)=>r.split(' ').forEach((id,rx)=>{if(!id||id==='.')return;
   if(N[id])throw new Error('duplicate '+id);N[id]={id,cl,x:X0+(gx+rx)*CW,y:Y0+(gy+ry)*CH,in:[],out:[]};ORDER.push(id)})));
-const R2={brown_mushroom_block:'f:brown_mushroom',dragon_egg:'d:ender_dragon',spruce_planks:'m:spruce_log',birch_planks:'m:birch_log',jungle_planks:'m:jungle_log',
+const R2={oak_slab:'m:oak_planks*3',short_grass:'u:shears',music_disc_mellohi:'d:creeper',music_disc_chirp:'d:creeper',music_disc_mall:'d:creeper',music_disc_stal:'d:creeper',music_disc_strad:'d:creeper',brown_mushroom_block:'f:brown_mushroom',dragon_egg:'d:ender_dragon',spruce_planks:'m:spruce_log',birch_planks:'m:birch_log',jungle_planks:'m:jungle_log',
  stone_stairs:'m:cobblestone*6',stone_slab:'m:stone*3',oak_stairs:'m:oak_planks*6',oak_fence:'m:oak_planks*4,stick*2',oak_pressure_plate:'m:oak_planks*2',stone_pressure_plate:'m:stone*2',
  iron_bars:'m:iron_ingot*6',mossy_cobblestone:'m:cobblestone,vine',vine:'u:shears',fern:'u:shears',music_disc_cat:'d:creeper',dirt:'u:wooden_shovel',
  white_wool:'d:sheep|u:shears',light_blue_wool:'m:white_wool,light_blue_dye',orange_wool:'m:white_wool,orange_dye',yellow_wool:'m:white_wool,yellow_dye',red_wool:'m:white_wool,red_dye',
@@ -156,19 +162,19 @@ for(const[id,spec]of Object.entries(R)){if(!N[id])continue;
     alts.forEach(a=>{if(!N[a]||a===id)return;const e={s:a,t:id,k:t,n:+cnt||1,alt:alts.length>1?alts.filter(b=>b!==a):null};E.push(e);N[id].in.push(e);N[a].out.push(e)})})})}
 const COL={u:'#1c3fd9',c:'#8a1ec2',m:'#111',d:'#d01818',f:'#f2cf18'};
 const ZC={...COL,m:'#e9e9e9'};
-const host=$('#web'),IW=736,IH=460,HOT=WEBHOT;
+const host=$('#web'),K=WEBK,IW=Math.round(736*K),IH=Math.round(460*K),HOT=WEBHOT;
 const ON=HOT.map((h,i)=>i).filter(i=>HOT[i][3]);
 const LC={1:'#3c3c3c',2:'#2442d8',3:'#7b1fc2',4:'#c91a1a',5:'#e2c21c'},TK={1:'m',2:'u',3:'c',4:'d',5:'f'};
 // key entries as on the reference: [type, label, x, y]
-const KEYS=[['u','Used to obtain',16,22],['c','Created With',16,37],['m','Manufacured with',94,8],['d','Obtained by drop',94,22],['f','Produced by / Found by',94,37]];
+const KEYS=[['u','Used to obtain',16,22],['c','Created With',16,37],['m','Manufacured with',94,8],['d','Obtained by drop',94,22],['f','Produced by / Found by',94,37]].map(([k,l,x,y])=>[k,l,x*K,y*K]);
 const P=WEBPATHS.map(([k,c],j)=>{let d='M'+c[0]+' '+c[1];for(let i=2;i<c.length;i+=2)d+='L'+c[i]+' '+c[i+1];return{k,c,d,j}});
 host.querySelector('.wstage').innerHTML=`<svg viewBox="0 0 ${IW} ${IH}" class="wsvg" role="img" aria-labelledby="wtitle">
 <rect width="${IW}" height="${IH}" fill="#8b8b8b"/>
-<text x="358" y="31" class="wh" id="wtitle" text-anchor="middle" textLength="292" lengthAdjust="spacingAndGlyphs">Minecraft Production Web</text>
-<g class="wkey"><text x="52" y="10" class="wkt">Key -</text>${KEYS.map(([k,l,x,y])=>`<g class="kb" data-type="${k}" tabindex="0" role="button" aria-pressed="true" aria-label="Show ${l} lines"><rect x="${x-4}" y="${y-9}" width="${l.length*4.6+16}" height="12" rx="1"/><path d="M${x} ${y+2}V${y-3}" stroke="${LC[{u:2,c:3,m:1,d:4,f:5}[k]]}" stroke-width="2.2"/><path d="M${x-2.6} ${y-3}L${x} ${y-8}L${x+2.6} ${y-3}z" fill="${LC[{u:2,c:3,m:1,d:4,f:5}[k]]}" stroke="#000" stroke-width=".4"/><text x="${x+5}" y="${y}">-${l}</text></g>`).join('')}</g>
-<path d="M0 44.5H${IW}" stroke="#3c3c3c" stroke-width="1.2"/>
+<text x="${358*K}" y="${31*K}" class="wh" id="wtitle" text-anchor="middle" textLength="${292*K}" lengthAdjust="spacingAndGlyphs">Minecraft Production Web</text>
+<g class="wkey"><text x="${52*K}" y="${10*K}" class="wkt">Key -</text>${KEYS.map(([k,l,x,y])=>`<g class="kb" data-type="${k}" tabindex="0" role="button" aria-pressed="true" aria-label="Show ${l} lines"><rect x="${x-5}" y="${y-12}" width="${l.length*6.3+22}" height="16" rx="1"/><path d="M${x} ${y+3}V${y-4}" stroke="${LC[{u:2,c:3,m:1,d:4,f:5}[k]]}" stroke-width="3"/><path d="M${x-3.5} ${y-4}L${x} ${y-11}L${x+3.5} ${y-4}z" fill="${LC[{u:2,c:3,m:1,d:4,f:5}[k]]}" stroke="#000" stroke-width=".4"/><text x="${x+7}" y="${y}">-${l}</text></g>`).join('')}</g>
+<path d="M0 ${44.5*K}H${IW}" stroke="#3c3c3c" stroke-width="1.4"/>
 <g class="wedges">${P.map(p=>`<path d="${p.d}" data-k="${TK[p.k]}" data-j="${p.j}" stroke="${LC[p.k]}" pathLength="1" style="animation-delay:${(.2+p.c[0]/IW*1.4).toFixed(2)}s"/>`).join('')}</g>
-<g class="wnodes">${ON.map(i=>{const[x,y,s,id]=HOT[i];return `<g class="wn" data-i="${i}" tabindex="0" role="button" aria-label="${name(id)}: zoom in" style="animation-delay:${(x/IW*1.2).toFixed(2)}s"><rect class="wt" x="${x+.5}" y="${y+.5}" width="${s}" height="${s}"/><image href="${TX(id)}" x="${x+2}" y="${y+2}" width="${s-3}" height="${s-3}"/></g>`}).join('')}</g>
+<g class="wnodes">${ON.map(i=>{const[x,y,s,id]=HOT[i];return `<g class="wn" data-i="${i}" tabindex="0" role="button" aria-label="${name(id)}: zoom in" style="animation-delay:${(x/IW*1.2).toFixed(2)}s"><rect class="wt" x="${x}" y="${y}" width="${s}" height="${s}"/><image href="${TX(id)}" x="${x+1.6}" y="${y+1.6}" width="${s-3.2}" height="${s-3.2}"/></g>`}).join('')}</g>
 </svg>`;
 const S=host.querySelector('svg'),tip=host.querySelector('.wtip'),EP=$$('.wedges path',S);
 if(!RM){S.classList.add('intro');setTimeout(()=>{S.classList.remove('intro');EP.forEach(p=>p.removeAttribute('pathLength'))},3200)}else EP.forEach(p=>p.removeAttribute('pathLength'));
@@ -177,11 +183,12 @@ if(!RM){S.classList.add('intro');setTimeout(()=>{S.classList.remove('intro');EP.
 const ends=P.map(p=>[[p.c[0],p.c[1]],[p.c[p.c.length-2],p.c[p.c.length-1]]]);
 const near=(a,b,r)=>Math.abs(a[0]-b[0])<=r&&Math.abs(a[1]-b[1])<=r;
 const ADJ=P.map(()=>[]);
-for(let a=0;a<P.length;a++)for(let b=a+1;b<P.length;b++)if(ends[a].some(e=>ends[b].some(f=>near(e,f,2.6)))){ADJ[a].push(b);ADJ[b].push(a)}
-const touches=i=>{const[x,y,s]=HOT[i];return P.filter((p,j)=>ends[j].some(([ex,ey])=>ex>=x-4&&ex<=x+s+4&&ey>=y-4&&ey<=y+s+4)).map(p=>p.j)};
+const onPath=(e,j)=>{const c=P[j].c;for(let i=2;i<c.length;i+=2){const ax=c[i-2],ay=c[i-1],bx=c[i],by=c[i+1],dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((e[0]-ax)*dx+(e[1]-ay)*dy)/l)):0;if(Math.hypot(ax+t*dx-e[0],ay+t*dy-e[1])<1.2)return true}return false};
+for(let a=0;a<P.length;a++)for(let b=a+1;b<P.length;b++)if(ends[a].some(e=>ends[b].some(f=>near(e,f,3.6)))||ends[a].some(e=>onPath(e,b))||ends[b].some(e=>onPath(e,a))){ADJ[a].push(b);ADJ[b].push(a)}
+const touches=i=>{const[x,y,s]=HOT[i];return P.filter((p,j)=>ends[j].some(([ex,ey])=>ex>=x-2&&ex<=x+s+2&&ey>=y-2&&ey<=y+s+2)).map(p=>p.j)};
 const plen=p=>{let l=0;for(let i=2;i<p.c.length;i+=2)l+=Math.hypot(p.c[i]-p.c[i-2],p.c[i+1]-p.c[i-1]);return l};
 function wires(list){const seen=new Map(),q=[];list.forEach(i=>touches(i).forEach(j=>{if(!seen.has(j)){seen.set(j,plen(P[j]));q.push(j)}}));
-  for(let h=0;h<q.length;h++){const j=q[h],d=seen.get(j);if(d>120)continue;for(const n of ADJ[j])if(!seen.has(n)){seen.set(n,d+plen(P[n]));q.push(n)}}return[...seen.keys()]}
+  for(let h=0;h<q.length;h++){const j=q[h],d=seen.get(j);if(d>170)continue;for(const n of ADJ[j])if(!seen.has(n)){seen.set(n,d+plen(P[n]));q.push(n)}}return[...seen.keys()]}
 
 /* ---------- hover / focus ---------- */
 let cur=-1;
