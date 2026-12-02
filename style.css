@@ -576,3 +576,72 @@ nav{align-items:center}
 }
 @media(max-width:560px){.ilab{display:none}}
 .brew .bx text.dur{fill:#2f4fc4}
+
+/* ===== tools: enchant tester and trim tester ===== */
+.tool{border:3px solid #2e2e30;padding:20px clamp(14px,3vw,26px) 24px;color:#fff}
+.ench-tool{background:#4a4a4c}
+.trim-tool{background:linear-gradient(180deg,#3a2a40 0%,#5c3953 6%,#1d2620 14%,#16201a 70%,#24401b 100%)}
+.toolh{font:700 clamp(26px,4vw,40px)/1 "Pixelify Sans";margin:0;text-shadow:3px 3px 0 #2a2a2a}
+.toold{margin:8px 0 18px;color:#e2e2e2;max-width:68ch;font:15px/1.5 Inter,system-ui,sans-serif}
+.et-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin-bottom:16px}
+.et-items button{aspect-ratio:1;background:#8b8b8b;border:0;box-shadow:inset 2px 2px 0 #373737,inset -2px -2px 0 #fff;cursor:pointer;display:grid;place-items:center;padding:0}
+.et-items button img{width:70%;height:70%;image-rendering:pixelated}
+.et-items button[aria-selected=true]{background:#b48cff;box-shadow:inset 2px 2px 0 #4a2a8a,inset -2px -2px 0 #e9dcff}
+.et-items button:hover{transform:translateY(-2px)}
+.et-main{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px;align-items:start}
+.et-stage{display:flex;flex-direction:column;align-items:center;gap:16px;background:radial-gradient(circle,rgba(180,140,255,.25),transparent 70%);padding:18px 10px;position:sticky;top:70px}
+.et-big{width:min(200px,50vw);aspect-ratio:1;position:relative;animation:float 3.4s ease-in-out infinite}
+.et-big img{width:100%;height:100%;image-rendering:pixelated;display:block}
+.tooltip{background:#100010f2;border:2px solid #2a0f5a;box-shadow:0 0 0 2px #100010;padding:8px 10px;font:16px/1.35 "Pixelify Sans";min-width:200px;max-width:100%}
+.tooltip b{display:block;font-weight:600;color:#fff;margin-bottom:2px}.tooltip b.en{color:#55ffff}
+.tooltip span{display:block;color:#a8a8a8}.tooltip span.curse{color:#ff5555}
+.et-list{background:rgba(0,0,0,.25);border:2px solid #2e2e30;padding:12px}
+.et-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.et-bar h3{margin:0;font:700 20px "Pixelify Sans"}
+.et-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 8px;border-radius:3px}
+.et-row.on{background:rgba(180,140,255,.14)}
+.et-row.blocked{opacity:.55}
+.et-name{font:15px "Pixelify Sans"}
+.et-name em{font:600 11px Inter,sans-serif;font-style:normal;color:#ffcf7a;background:#2a1a12;padding:1px 5px;border-radius:3px;margin-left:4px}
+.et-name small{display:block;font:12px Inter,sans-serif;color:#ff9a9a}
+.et-lv{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
+.et-lv button{min-width:34px;height:32px;background:#2a2a2e;border:2px solid #444;color:#ddd;font:600 13px "Pixelify Sans";border-radius:3px;cursor:pointer}
+.et-lv button[aria-pressed=true]{background:#5000ff;border-color:#a98bff;color:#fff}
+.et-lv button[aria-pressed=true][data-l="0"]{background:#2a2a2e;border-color:#777}
+.et-lv button:disabled{opacity:.35;cursor:not-allowed}
+.et-anvil{margin-top:18px;background:#100010e6;border:2px solid #2a0f5a;padding:14px}
+.et-anvil h3{margin:0 0 4px;font:700 20px "Pixelify Sans"}
+.et-anvil>p{margin:0 0 10px;color:#bcb3cc;font:13px Inter,sans-serif}
+.et-anvil ol{margin:0;padding:0;list-style:none;display:grid;gap:5px;counter-reset:s}
+.et-anvil li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;background:#1c0a2e;padding:7px 10px;border-radius:3px;font:14px Inter,sans-serif;animation:clang .5s both}
+.et-anvil li::before{counter-increment:s;content:counter(s);font:700 16px "Pixelify Sans";color:#b48cff;text-align:center}
+.et-anvil li .c{font:700 15px "Pixelify Sans";color:#8fe04a;white-space:nowrap}.et-anvil li .c.hi{color:#ffcf4a}
+.et-anvil .tot{display:flex;justify-content:space-between;margin-top:10px;font:700 17px "Pixelify Sans"}.et-anvil .tot span:last-child{color:#8fe04a}
+.tt-stage{display:flex;flex-direction:column;align-items:center;gap:12px;float:left;width:min(40%,340px);margin-right:20px;position:sticky;top:70px}
+.trim-tool #trimmer{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:20px;align-items:start}
+.tt-stage{float:none;width:auto;margin:0;background:radial-gradient(circle at 50% 40%,rgba(143,224,74,.18),transparent 70%);padding:16px 8px}
+.tt-fig{width:min(170px,40vw);animation:bob 3.2s ease-in-out infinite}
+.tt-fig img{width:100%;display:block;image-rendering:pixelated;filter:drop-shadow(0 8px 0 rgba(0,0,0,.45))}
+.tt-ctl{background:rgba(8,14,10,.8);border:2px solid #2f4a2a;padding:12px 14px}
+.tt-ctl h4{margin:14px 0 6px;font:600 14px "Pixelify Sans";color:#d2dccb}
+.tt-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tt-tabs button{background:#16201a;border:2px solid #2f4a2a;color:#ddd;font:600 14px "Pixelify Sans";padding:6px 12px;border-radius:3px;cursor:pointer}
+.tt-tabs button[aria-pressed=true]{background:#3f6a22;border-color:#8fe04a;color:#fff}
+.tt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:5px}
+.tt-grid button{display:flex;flex-direction:column;align-items:center;gap:3px;background:rgba(255,255,255,.05);border:2px solid #2f4a2a;color:#e8e8e8;font:12px "Pixelify Sans";padding:6px 3px;border-radius:3px;cursor:pointer;transition:transform .12s}
+.tt-grid button:hover{transform:translateY(-2px);border-color:#8fe04a}
+.tt-grid button[aria-pressed=true]{border-color:#8fe04a;background:rgba(143,224,74,.18)}
+.tt-grid img{width:28px;height:28px;image-rendering:pixelated}
+.tt-grid .x{width:28px;height:28px;display:grid;place-items:center;color:#888;font-size:18px}
+.sw2 i{width:24px;height:24px;background:var(--c);border:2px solid #000;display:block}
+.tt-need{grid-column:1/-1;background:rgba(8,14,10,.8);border:2px solid #2f4a2a;padding:14px}
+.tt-need h3{margin:0 0 8px;font:700 20px "Pixelify Sans"}
+.tt-list{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.tt-list li{display:flex;align-items:center;gap:10px;font:14px Inter,sans-serif;background:rgba(255,255,255,.04);padding:5px 8px}
+.tt-list img{width:28px;height:28px;image-rendering:pixelated}
+.tt-shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:12px}
+.tt-shop h4{margin:0 0 6px;font:600 15px "Pixelify Sans"}
+.tt-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.06);border:1px solid #2f4a2a;padding:4px 8px;margin:0 6px 6px 0;font:13px "Pixelify Sans"}
+.tt-chip img{width:24px;height:24px;image-rendering:pixelated}
+.t16 .art{background:#4a4a4c}.t17 .art{background:linear-gradient(180deg,#3a2a40,#1d2620 30%,#24401b 75%)}
+@media(max-width:760px){.et-main,.trim-tool #trimmer{grid-template-columns:minmax(0,1fr)}.et-stage,.tt-stage{position:static}.et-items{grid-template-columns:repeat(6,minmax(0,1fr))}}
