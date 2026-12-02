@@ -108,16 +108,29 @@ const POT={water_bottle:['potion','#385dc6'],awkward_potion:['potion','#385dc6']
 const LABEL={tnt:'TNT',oak_sign:'Oak Sign',jack_o_lantern:"Jack o'Lantern",netherite_upgrade_smithing_template:'Netherite Upgrade Template',white_wool:'Wool',water_bottle:'Water Bottle',
  splash_potion_of_healing:'Splash Potion of Healing',lapis_lazuli:'Lapis Lazuli',nether_quartz_ore:'Nether Quartz Ore',quartz:'Nether Quartz',snow:'Snow Block',carrot_on_a_stick:'Carrot on a Stick'};
 const cache={};
-const leaves=()=>{const c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d');x.drawImage(IMG.block_oak_leaves,0,0);x.globalCompositeOperation='multiply';x.fillStyle='#59ae30';x.fillRect(0,0,16,16);x.globalCompositeOperation='destination-in';x.drawImage(IMG.block_oak_leaves,0,0);return c.toDataURL()};
+const leavesC=()=>{const c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d');x.drawImage(IMG.block_oak_leaves,0,0);x.globalCompositeOperation='multiply';x.fillStyle='#59ae30';x.fillRect(0,0,16,16);x.globalCompositeOperation='destination-in';x.drawImage(IMG.block_oak_leaves,0,0);return c};const leaves=()=>leavesC().toDataURL();
+const FLAT=new Set(['oak_sapling','torch','redstone_torch','lever','ladder','rail','powered_rail','detector_rail','activator_rail','tripwire_hook','dandelion','poppy','cornflower','brown_mushroom','red_mushroom','glass_pane','daylight_detector']);
+const CUBE=new Set(['oak_leaves']);
+const TOPS={grass_block:'grass_top',oak_log:'block_oak_log',hay_block:'block_hay_block_side',pumpkin:'block_pumpkin_side',carved_pumpkin:'block_pumpkin_side',jack_o_lantern:'block_pumpkin_side',melon:'block_melon_side',tnt:'block_tnt_side',crafting_table:'block_oak_planks',furnace:'block_smooth_stone',blast_furnace:'block_smooth_stone',smoker:'block_smooth_stone',dispenser:'block_cobblestone',dropper:'block_cobblestone',observer:'block_cobblestone',piston:'block_piston_top',sticky_piston:'block_piston_top_sticky',bookshelf:'block_oak_planks',jukebox:'block_jukebox_top',bee_nest:'block_bee_nest_front',quartz_block:'block_quartz_block_side',loom:'block_loom_top',cartography_table:'block_cartography_table_top',fletching_table:'block_fletching_table_top',barrel:'block_barrel_top',composter:'block_composter_top',lectern:'block_lectern_top',stonecutter:'block_stonecutter_top',enchanting_table:'block_enchanting_table_top'};
+const loadImg=u=>{const i=new Image();i.src=u;return i};
+function cube(id,u){const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');x.imageSmoothingEnabled=false;
+  const side=id==='piston'||id==='sticky_piston'?IMG.block_piston_side:id==='grass_block'?IMG.block_grass_block_side:id==='enchanting_table'?IMG.block_obsidian:(IMG[ALIAS[id]]||IMG['block_'+id]||loadImg(u));
+  let top=TOPS[id]==='grass_top'?(()=>{const t=document.createElement('canvas');t.width=t.height=16;const g=t.getContext('2d');g.drawImage(IMG.block_grass_block_top,0,0);g.globalCompositeOperation='multiply';g.fillStyle='#79c05a';g.fillRect(0,0,16,16);return t})():(IMG[TOPS[id]]||side);
+  if(id==='oak_leaves')top=leavesC();
+  const face=(img,m,shade)=>{x.setTransform(...m);x.drawImage(img,0,0,16,16);x.globalCompositeOperation='source-atop';x.fillStyle=`rgba(0,0,0,${shade})`;x.fillRect(0,0,16,16);x.globalCompositeOperation='source-over'};
+  face(top,[1,.5,-1,.5,16,0],0);face(id==='oak_leaves'?top:side,[1,.5,0,1,0,8],.22);face(id==='oak_leaves'?top:side,[1,-.5,0,1,16,16],.4);
+  return c.toDataURL()}
 function TX(id){if(cache[id])return cache[id];let u;
   if(POT[id])u=potion(...POT[id]);else if(id==='oak_leaves')u=leaves();
   else if(/^leather_(helmet|chestplate|leggings|boots)$/.test(id)){const c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d'),img=IMG['item_'+id];x.drawImage(img,0,0);x.globalCompositeOperation='multiply';x.fillStyle='#a06540';x.fillRect(0,0,16,16);x.globalCompositeOperation='destination-in';x.drawImage(img,0,0);x.globalCompositeOperation='source-over';if(IMG['item_'+id+'_overlay'])x.drawImage(IMG['item_'+id+'_overlay'],0,0);u=c.toDataURL()}
   else u=TEX[ALIAS[id]]||(MOBS.has(id)&&TEX['face_'+id])||TEX['item_'+id]||TEX['block_'+id]||TEX['block_'+id+'_side']||TEX['block_'+id+'_front'];
+  const bk=ALIAS[id]||'block_'+id;
+  if(!POT[id]&&(CUBE.has(id)||(u===TEX[bk]&&bk.startsWith('block_')&&!FLAT.has(id))))u=cube(id,u);
   return cache[id]=u}
 const name=id=>LABEL[id]||id.replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase()).replace(/\bOf\b/g,'of').replace(/\bOn\b/g,'on').replace(/\bA\b/g,'a').replace(/\bAnd\b/g,'and');
 
 /* ---------- build the graph ---------- */
-const CW=46,CH=44,TS=30,X0=30,Y0=150;
+const CW=46,CH=36,TS=28,X0=30,Y0=134;
 const N={},ORDER=[];
 CLUSTERS.forEach(([cl,gx,gy,rows])=>rows.forEach((r,ry)=>r.split(' ').forEach((id,rx)=>{if(!id||id==='.')return;
   if(N[id])throw new Error('duplicate '+id);N[id]={id,cl,x:X0+(gx+rx)*CW,y:Y0+(gy+ry)*CH,in:[],out:[]};ORDER.push(id)})));
@@ -125,25 +138,29 @@ const E=[];
 for(const[id,spec]of Object.entries(R)){if(!N[id])continue;
   spec.split('|').forEach(g=>{const[t,list]=g.split(':');list.split(',').forEach(part=>{const[ids,cnt]=part.split('*');const alts=ids.split('/');
     alts.forEach(a=>{if(!N[a]||a===id)return;const e={s:a,t:id,k:t,n:+cnt||1,alt:alts.length>1?alts.filter(b=>b!==a):null};E.push(e);N[id].in.push(e);N[a].out.push(e)})})})}
-const W=X0*2+30*CW+TS,H=Y0+21*CH+10;
+const W=X0*2+30*CW+TS,H=Y0+21*CH-8;
 
 /* ---------- edge routing: leave the item toward the target, run along the row gutter, then the column gutter ---------- */
 const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return h};
 function route(e,i){const a=N[e.s],b=N[e.t],h=hash(e.s+e.t),ox=((h>>>1)%5-2)*3,oy=((h>>>4)%5-2)*3,r=TS/2;
   const dy=b.y>a.y?1:b.y<a.y?-1:(h&1?1:-1),ry=a.y+dy*CH/2+oy;
   let side=b.x>a.x?-1:b.x<a.x?1:1,gx=b.x+side*CW/2+ox;
-  return `M${a.x} ${a.y+dy*r}V${ry}H${gx}V${b.y}H${b.x+side*(r+3)}`}
+  return chamfer([[a.x,a.y+dy*r],[a.x,ry],[gx,ry],[gx,b.y],[b.x+side*(r+2),b.y]])}
+function chamfer(P){P=P.filter((p,i)=>!i||p[0]!==P[i-1][0]||p[1]!==P[i-1][1]);let d=`M${P[0][0]} ${P[0][1]}`;
+  for(let i=1;i<P.length-1;i++){const[a,b,c]=[P[i-1],P[i],P[i+1]],l1=Math.hypot(b[0]-a[0],b[1]-a[1]),l2=Math.hypot(c[0]-b[0],c[1]-b[1]),k=Math.min(7,l1/2,l2/2);
+    d+=`L${b[0]+(a[0]-b[0])/l1*k} ${b[1]+(a[1]-b[1])/l1*k}L${b[0]+(c[0]-b[0])/l2*k} ${b[1]+(c[1]-b[1])/l2*k}`}
+  const z=P[P.length-1];return d+`L${z[0]} ${z[1]}`}
 const COL={u:'#1c3fd9',c:'#8a1ec2',m:'#111',d:'#d01818',f:'#f2cf18'};
 const ZC={...COL,m:'#e9e9e9'};
-const KEY=[['u','Used to obtain'],['c','Created with'],['m','Manufactured with'],['d','Obtained by drop'],['f','Produced by / Found by']];
+const KEY=[['u','Used to obtain',0,0],['c','Created With',0,1],['m','Manufactured with',1,0],['d','Obtained by drop',1,1],['f','Produced by / Found by',1,2]];
 
 const host=$('#web');
 const svg=`<svg viewBox="0 0 ${W} ${H}" class="wsvg" role="img" aria-labelledby="wtitle">
 <defs>${Object.entries(COL).map(([k,c])=>`<marker id="ar-${k}" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L6 3L0 6z" fill="${c}"/></marker>`).join('')}</defs>
-<text x="${W/2+60}" y="66" class="wh" id="wtitle" text-anchor="middle">Minecraft Production Web</text>
-<g class="wkey"><text x="40" y="30" class="wkt">Key -</text>${KEY.map(([k,l],i)=>{const x=18+(i%2)*170+(i===4?0:0),y=52+Math.floor(i/2)*28;return `<g class="kb" data-type="${k}" tabindex="0" role="button" aria-pressed="true" aria-label="Show ${l} lines"><rect x="${x-4}" y="${y-16}" width="164" height="24" rx="3"/><path d="M${x+6} ${y+4}V${y-10}" stroke="${COL[k]}" stroke-width="3" marker-end="url(#ar-${k})"/><text x="${x+16}" y="${y}">-${l}</text></g>`}).join('')}</g>
+<text x="${W*.49}" y="58" class="wh" id="wtitle" text-anchor="middle">Minecraft Production Web</text>
+<g class="wkey"><text x="84" y="22" class="wkt">Key -</text>${KEY.map(([k,l,cx,cy])=>{const x=14+cx*196,y=46+cy*25;return `<g class="kb" data-type="${k}" tabindex="0" role="button" aria-pressed="true" aria-label="Show ${l} lines"><rect x="${x-4}" y="${y-18}" width="${cx?200:170}" height="24" rx="2"/><path d="M${x+6} ${y+4}V${y-8}" stroke="${COL[k]}" stroke-width="3"/><path d="M${x} ${y-7}L${x+6} ${y-16}L${x+12} ${y-7}z" fill="${COL[k]}"/><text x="${x+16}" y="${y}">-${l}</text></g>`}).join('')}</g>
 <g class="wedges">${E.map((e,i)=>`<path d="${route(e,i)}" data-k="${e.k}" data-s="${e.s}" data-t="${e.t}" stroke="${COL[e.k]}" marker-end="url(#ar-${e.k})" pathLength="1" style="animation-delay:${(.4+(N[e.t].x/W)*1.6).toFixed(2)}s"/>`).join('')}</g>
-<g class="wnodes">${ORDER.map(id=>{const n=N[id];return `<g class="wn${MOBS.has(id)?' wmob':''}" data-k="${id}" tabindex="0" role="button" aria-label="${name(id)}: zoom in" style="animation-delay:${(n.x/W*1.1+Math.random()*.2).toFixed(2)}s"><rect class="wt" x="${n.x-TS/2}" y="${n.y-TS/2}" width="${TS}" height="${TS}"/><image href="${TX(id)}" x="${n.x-11}" y="${n.y-11}" width="22" height="22"/></g>`}).join('')}</g>
+<g class="wnodes">${ORDER.map(id=>{const n=N[id];return `<g class="wn${MOBS.has(id)?' wmob':''}" data-k="${id}" tabindex="0" role="button" aria-label="${name(id)}: zoom in" style="animation-delay:${(n.x/W*1.1+Math.random()*.2).toFixed(2)}s"><rect class="wt" x="${n.x-TS/2}" y="${n.y-TS/2}" width="${TS}" height="${TS}"/><rect class="wti" x="${n.x-TS/2+2}" y="${n.y-TS/2+2}" width="${TS-4}" height="${TS-4}"/><image href="${TX(id)}" x="${n.x-11}" y="${n.y-11}" width="22" height="22"/></g>`}).join('')}</g>
 </svg>`;
 host.querySelector('.wstage').innerHTML=svg;
 const S=host.querySelector('svg');

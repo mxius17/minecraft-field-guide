@@ -672,41 +672,42 @@ nav{align-items:center}
 @media(max-width:760px){.v3{height:330px}}
 
 /* Production web */
-.wposter{background:#8c8c8c;border:3px solid #2e2e2e;color:#111;position:relative;padding:0}
-.wbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 14px;background:#7a7a7a;border-bottom:2px solid #5c5c5c;font:14px Inter,system-ui,sans-serif}
-.wbar label{font:700 15px "Pixelify Sans"}
-.wbar input{font:14px Inter,system-ui,sans-serif;padding:6px 10px;border:2px solid #333;background:#e9e9e9;border-radius:3px;min-width:0;width:min(240px,100%)}
-.whint{color:#222;font-size:12px}
+.wposter{background:#8b8b8b;border:2px solid #555;color:#000;position:relative;padding:0;max-width:1000px}
+.wbar{max-width:1000px;margin:12px auto 0;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font:14px Inter,system-ui,sans-serif;color:#ddd}
+.wbar label{font:700 15px "Pixelify Sans";color:#fff}
+.wbar input{font:14px Inter,system-ui,sans-serif;padding:6px 10px;border:2px solid #555;background:#eee;border-radius:3px;min-width:0;width:min(240px,100%)}
+.whint{color:#aaa;font-size:12px}
+.wfoot{max-width:1000px;margin:8px auto 0;font:12px Inter,system-ui,sans-serif;color:#888}
 .wscroll{overflow-x:auto}
 .wsvg{display:block;width:100%;height:auto}
-.wh{font:700 50px "Times New Roman",Georgia,serif;fill:#111}
-.wkt{font:700 17px "Times New Roman",Georgia,serif;fill:#111}
-.wkey text{font:700 15px "Times New Roman",Georgia,serif;fill:#111}
+.wh{font:700 50px "Times New Roman",Times,serif;fill:#000}
+.wkt{font:700 17px "Times New Roman",Times,serif;fill:#000}
+.wkey text{font:700 16px "Times New Roman",Times,serif;fill:#000}
 .kb{cursor:pointer;outline:none}.kb rect{fill:transparent;transition:fill .2s}
-.kb:hover rect,.kb:focus-visible rect{fill:rgba(255,255,255,.25)}
+.kb:hover rect,.kb:focus-visible rect{fill:rgba(255,255,255,.22)}
 .kb[aria-pressed=false]{opacity:.35}.kb[aria-pressed=false] text{text-decoration:line-through}
-.wedges path{fill:none;stroke-width:2.2;transition:opacity .25s,stroke-width .25s}
+.wedges path{fill:none;stroke-width:1.7;stroke-linejoin:round;transition:opacity .25s,stroke-width .25s}
+.wedges path[data-k=f]{stroke-width:2}
 .intro .wedges path{stroke-dasharray:1;stroke-dashoffset:1;animation:wdraw 1.2s ease-out forwards}
 @keyframes wdraw{to{stroke-dashoffset:0}}
 .no-u .wedges [data-k=u],.no-c .wedges [data-k=c],.no-m .wedges [data-k=m],.no-d .wedges [data-k=d],.no-f .wedges [data-k=f]{opacity:0!important}
 .wn{cursor:pointer;outline:none;transform-box:fill-box;transform-origin:center;transition:opacity .25s}
 .intro .wn{animation:wpop .4s both}
 @keyframes wpop{from{opacity:0;transform:scale(.3)}}
-.wt{fill:#3d3d3d;stroke:#1b1b1b;stroke-width:2;transition:fill .2s,stroke .2s}
+.wt{fill:#2b2b2b;stroke:#1a1a1a;stroke-width:1;transition:fill .2s,stroke .2s}
+.wti{fill:#4b4b4b;stroke:#6d6d6d;stroke-width:1;pointer-events:none}
 .wn image{image-rendering:pixelated;pointer-events:none}
-.wn:hover .wt,.wn:focus-visible .wt{fill:#5a5a5a;stroke:#fff}
-.wn.wmob .wt{fill:#2d2d2d}
+.wn:hover .wt,.wn:focus-visible .wt{stroke:#fff;stroke-width:2}
 .tracing .wedges path{opacity:.1}
-.tracing .wedges path.on{opacity:1;stroke-width:3.4;stroke-dasharray:7 5;animation:wflow .5s linear infinite}
+.tracing .wedges path.on{opacity:1;stroke-width:3;stroke-dasharray:7 5;animation:wflow .5s linear infinite}
 @keyframes wflow{to{stroke-dashoffset:-12}}
 .tracing .wn{opacity:.3}.tracing .wn.on{opacity:1}
-.tracing .wn.src .wt{stroke:#fff}.tracing .wn.dst .wt{stroke:#ffe36b}
+.tracing .wn.src .wt{stroke:#fff;stroke-width:2}.tracing .wn.dst .wt{stroke:#ffe36b;stroke-width:2}
 .wn.ping .wt{animation:wping 1.4s 2}
 @keyframes wping{50%{fill:#ffe36b;stroke:#fff;stroke-width:5}}
 .wtip{position:absolute;transform:translate(-50%,calc(-100% - 8px));background:#1e1e1e;color:#fff;padding:5px 9px;border-radius:3px;font:13px Inter,system-ui,sans-serif;pointer-events:none;white-space:nowrap;z-index:3;display:flex;flex-direction:column;align-items:center;box-shadow:0 3px 10px rgba(0,0,0,.4)}
 .wtip b{font:700 15px "Pixelify Sans"}.wtip span{font-size:11px;color:#ccc}
-.wfoot{padding:8px 14px;font:12px Inter,system-ui,sans-serif;color:#222;border-top:2px solid #6e6e6e}
-.wposter.zooming .wbar,.wposter.zooming .wfoot,.wposter.zooming .wtip,.wposter.zooming .wkey,.wposter.zooming .wh,.wposter.zooming .wedges{opacity:0}
+.wposter.zooming .wtip,.wposter.zooming .wkey,.wposter.zooming .wh,.wposter.zooming .wedges{opacity:0}
 .wposter.zooming .wn:not(.zt){opacity:0}
 @media(max-width:760px){.wsvg{min-width:900px}.whint{display:none}}
 .zoom.t-web{--zbg:radial-gradient(circle at 21% 44%,#a5a5a5 0%,#777 50%,#4a4a4a 100%);--zink:#fff;--zcard:rgba(28,28,28,.86);--zline:#555;--zmut:#e6e6e6;--zsh:#000;--zfl:#fff;--zglow:#f2cf18}
