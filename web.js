@@ -158,65 +158,57 @@ const COL={u:'#1c3fd9',c:'#8a1ec2',m:'#111',d:'#d01818',f:'#f2cf18'};
 const ZC={...COL,m:'#e9e9e9'};
 const host=$('#web'),IW=736,IH=460,HOT=WEBHOT;
 const ON=HOT.map((h,i)=>i).filter(i=>HOT[i][3]);
-const pct=(v,t)=>(v/t*100).toFixed(3)+'%';
-// key entries on the picture: [type, x, y, w, h]
-const KEYS=[['u',10,14,72,12],['c',10,30,72,12],['m',90,0,80,12],['d',90,15,80,12],['f',90,30,100,12]];
-const CLS={m:1,u:2,c:3,d:4,f:5};
-host.querySelector('.wstage').innerHTML=`<img class="wimg" src="${WEBIMG}" alt="The Minecraft Production Web chart" width="${IW}" height="${IH}"><canvas class="wglow" width="${IW*2}" height="${IH*2}"></canvas>
-<div class="whots">${ON.map(i=>{const[x,y,s,id]=HOT[i];return `<button class="wspot" data-i="${i}" style="left:${pct(x-.5,IW)};top:${pct(y-.5,IH)};width:${pct(s+1,IW)};height:${pct(s+1,IH)}" aria-label="${name(id)}: zoom in"></button>`}).join('')}
-${KEYS.map(([k,x,y,w,h])=>`<button class="wkeyb" data-type="${k}" style="left:${pct(x,IW)};top:${pct(y,IH)};width:${pct(w,IW)};height:${pct(h,IH)}" aria-label="Light up every ${k==='m'?'black':k==='u'?'blue':k==='c'?'purple':k==='d'?'red':'yellow'} line"></button>`).join('')}</div>`;
-const img=host.querySelector('.wimg'),cvs=host.querySelector('.wglow'),gx=cvs.getContext('2d'),tip=host.querySelector('.wtip');
+const LC={1:'#3c3c3c',2:'#2442d8',3:'#7b1fc2',4:'#c91a1a',5:'#e2c21c'},TK={1:'m',2:'u',3:'c',4:'d',5:'f'};
+// key entries as on the reference: [type, label, x, y]
+const KEYS=[['u','Used to obtain',16,22],['c','Created With',16,37],['m','Manufacured with',94,8],['d','Obtained by drop',94,22],['f','Produced by / Found by',94,37]];
+const P=WEBPATHS.map(([k,c],j)=>{let d='M'+c[0]+' '+c[1];for(let i=2;i<c.length;i+=2)d+='L'+c[i]+' '+c[i+1];return{k,c,d,j}});
+host.querySelector('.wstage').innerHTML=`<svg viewBox="0 0 ${IW} ${IH}" class="wsvg" role="img" aria-labelledby="wtitle">
+<rect width="${IW}" height="${IH}" fill="#8b8b8b"/>
+<text x="358" y="31" class="wh" id="wtitle" text-anchor="middle" textLength="292" lengthAdjust="spacingAndGlyphs">Minecraft Production Web</text>
+<g class="wkey"><text x="52" y="10" class="wkt">Key -</text>${KEYS.map(([k,l,x,y])=>`<g class="kb" data-type="${k}" tabindex="0" role="button" aria-pressed="true" aria-label="Show ${l} lines"><rect x="${x-4}" y="${y-9}" width="${l.length*4.6+16}" height="12" rx="1"/><path d="M${x} ${y+2}V${y-3}" stroke="${LC[{u:2,c:3,m:1,d:4,f:5}[k]]}" stroke-width="2.2"/><path d="M${x-2.6} ${y-3}L${x} ${y-8}L${x+2.6} ${y-3}z" fill="${LC[{u:2,c:3,m:1,d:4,f:5}[k]]}" stroke="#000" stroke-width=".4"/><text x="${x+5}" y="${y}">-${l}</text></g>`).join('')}</g>
+<path d="M0 44.5H${IW}" stroke="#3c3c3c" stroke-width="1.2"/>
+<g class="wedges">${P.map(p=>`<path d="${p.d}" data-k="${TK[p.k]}" data-j="${p.j}" stroke="${LC[p.k]}" pathLength="1" style="animation-delay:${(.2+p.c[0]/IW*1.4).toFixed(2)}s"/>`).join('')}</g>
+<g class="wnodes">${ON.map(i=>{const[x,y,s,id]=HOT[i];return `<g class="wn" data-i="${i}" tabindex="0" role="button" aria-label="${name(id)}: zoom in" style="animation-delay:${(x/IW*1.2).toFixed(2)}s"><rect class="wt" x="${x+.5}" y="${y+.5}" width="${s}" height="${s}"/><image href="${TX(id)}" x="${x+2}" y="${y+2}" width="${s-3}" height="${s-3}"/></g>`}).join('')}</g>
+</svg>`;
+const S=host.querySelector('svg'),tip=host.querySelector('.wtip'),EP=$$('.wedges path',S);
+if(!RM){S.classList.add('intro');setTimeout(()=>{S.classList.remove('intro');EP.forEach(p=>p.removeAttribute('pathLength'))},3200)}else EP.forEach(p=>p.removeAttribute('pathLength'));
 
-/* ---------- read the wires out of the picture: every line pixel, sorted by colour ---------- */
-let MASK=null;
-function readWires(){const c=document.createElement('canvas');c.width=IW;c.height=IH;const x=c.getContext('2d');x.drawImage(img,0,0);const d=x.getImageData(0,0,IW,IH).data;
-  MASK=new Uint8Array(IW*IH);
-  for(let y=42;y<IH;y++)for(let X=0;X<IW;X++){const p=(y*IW+X)*4,r=d[p],g=d[p+1],b=d[p+2];let k=0;
-    if(r>g+45&&r>b+45)k=4;else if(r>110&&g>90&&r-b>45&&g-b>30)k=5;else if(b>r+25&&b>g+20)k=2;else if(r>g+18&&b>g+18)k=3;else if((r+g+b)/3<114)k=1;MASK[y*IW+X]=k}
-  for(const[x0,y0,s]of HOT)for(let y=y0;y<=y0+s;y++)for(let X=x0;X<=x0+s;X++)if(y>=0&&y<IH&&X>=0&&X<IW)MASK[y*IW+X]=0}
-// breadth-first walk along the wires starting at the edge of one or more tiles
-function walk(list,max){const dist=new Int16Array(IW*IH).fill(-1),q=[],out=[];
-  for(const i of list){const[x0,y0,s]=HOT[i];for(let y=y0-2;y<=y0+s+2;y++)for(let X=x0-2;X<=x0+s+2;X++){if(X<0||y<0||X>=IW||y>=IH)continue;const j=y*IW+X;if(MASK[j]&&dist[j]<0){dist[j]=0;q.push(j)}}}
-  for(let h=0;h<q.length;h++){const j=q[h],dj=dist[j];out.push(j);if(dj>=max)continue;const X=j%IW,y=(j-X)/IW;
-    for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const nx=X+dx,ny=y+dy;if(nx<0||ny<0||nx>=IW||ny>=IH)continue;const n=ny*IW+nx;if(MASK[n]&&dist[n]<0){dist[n]=dj+1;q.push(n)}}}
-  return{out,dist}}
-const GLOW={1:[255,246,150],2:[110,160,255],3:[215,120,255],4:[255,90,90],5:[255,236,80]};
-let anim=null;
-function play(px,mode){cancelAnimationFrame(anim);const t0=performance.now(),{out,dist}=px;const maxD=out.length?dist[out[out.length-1]]:0;
-  const frame=t=>{const e=t-t0;gx.clearRect(0,0,cvs.width,cvs.height);const id=gx.createImageData(cvs.width,cvs.height),D=id.data,W2=IW*2;let alive=false;
-    const front=mode==='intro'?e*.2:RM?1e9:e*.35;
-    for(const j of out){const d=dist[j];if(d>front)continue;let a;
-      if(mode==='intro'){a=1-(front-d)/70;if(a<=0)continue;alive=true}else{alive=true;a=.75+.25*Math.sin((d-e*.12)/5)}
-      const c=GLOW[MASK[j]],X=j%IW,y=(j-X)/IW;for(let k=0;k<4;k++){const q=((y*2+(k>>1))*W2+X*2+(k&1))*4;D[q]=c[0];D[q+1]=c[1];D[q+2]=c[2];D[q+3]=255*Math.max(0,Math.min(1,a))}}
-    gx.putImageData(id,0,0);if(mode==='intro'&&front>maxD+70){gx.clearRect(0,0,cvs.width,cvs.height);return}
-    if(mode==='hold'&&e>2600){stop();return}if(alive||e<400)anim=requestAnimationFrame(frame)};
-  anim=requestAnimationFrame(frame)}
-function stop(){cancelAnimationFrame(anim);gx.clearRect(0,0,cvs.width,cvs.height)}
-function byType(k){const out=[],dist=new Int16Array(IW*IH);for(let j=0;j<MASK.length;j++)if(MASK[j]===CLS[k]){out.push(j);dist[j]=(j%IW)>>3}return{out,dist}}
-function ready(){readWires();if(!RM)play(walk(ON,900),'intro')}
-if(img.complete&&img.naturalWidth)ready();else img.addEventListener('load',ready,{once:true});
+/* ---------- which lines touch which tiles, and which lines join each other ---------- */
+const ends=P.map(p=>[[p.c[0],p.c[1]],[p.c[p.c.length-2],p.c[p.c.length-1]]]);
+const near=(a,b,r)=>Math.abs(a[0]-b[0])<=r&&Math.abs(a[1]-b[1])<=r;
+const ADJ=P.map(()=>[]);
+for(let a=0;a<P.length;a++)for(let b=a+1;b<P.length;b++)if(ends[a].some(e=>ends[b].some(f=>near(e,f,2.6)))){ADJ[a].push(b);ADJ[b].push(a)}
+const touches=i=>{const[x,y,s]=HOT[i];return P.filter((p,j)=>ends[j].some(([ex,ey])=>ex>=x-4&&ex<=x+s+4&&ey>=y-4&&ey<=y+s+4)).map(p=>p.j)};
+const plen=p=>{let l=0;for(let i=2;i<p.c.length;i+=2)l+=Math.hypot(p.c[i]-p.c[i-2],p.c[i+1]-p.c[i-1]);return l};
+function wires(list){const seen=new Map(),q=[];list.forEach(i=>touches(i).forEach(j=>{if(!seen.has(j)){seen.set(j,plen(P[j]));q.push(j)}}));
+  for(let h=0;h<q.length;h++){const j=q[h],d=seen.get(j);if(d>120)continue;for(const n of ADJ[j])if(!seen.has(n)){seen.set(n,d+plen(P[n]));q.push(n)}}return[...seen.keys()]}
 
-/* ---------- hover: light up the item's wires and name it ---------- */
+/* ---------- hover / focus ---------- */
 let cur=-1;
-function hover(i){if(i===cur)return;cur=i;host.classList.toggle('lit',i>=0);$$('.wspot.on',host).forEach(b=>b.classList.remove('on'));if(i<0){tip.hidden=true;stop();return}
-  const b=host.querySelector(`.wspot[data-i="${i}"]`);b.classList.add('on');const id=HOT[i][3],n=N[id];
+function hover(i){if(i===cur)return;cur=i;S.classList.toggle('tracing',i>=0);$$('.on',S).forEach(x=>x.classList.remove('on'));if(i<0){tip.hidden=true;return}
+  const g=S.querySelector(`.wn[data-i="${i}"]`);g.classList.add('on');wires([i]).forEach(j=>EP[j].classList.add('on'));
+  const id=HOT[i][3],n=N[id];
   tip.innerHTML=`<b>${name(id)}</b><span>${n&&n.in.length?`made from ${new Set(n.in.map(e=>e.s)).size}`:'raw material'}${n?` · used in ${new Set(n.out.map(e=>e.t)).size}`:''}</span>`;
-  const r=b.getBoundingClientRect(),hr=host.getBoundingClientRect();tip.hidden=false;tip.style.left=(r.left-hr.left+r.width/2)+'px';tip.style.top=(r.top-hr.top)+'px';
-  if(MASK)play(walk([i],140),'hover')}
-host.addEventListener('pointerover',e=>{const b=e.target.closest('.wspot');if(b)hover(+b.dataset.i)});
-host.addEventListener('pointerout',e=>{const b=e.target.closest('.wspot');if(b&&!b.contains(e.relatedTarget))hover(-1)});
-host.addEventListener('focusin',e=>{const b=e.target.closest('.wspot');if(b)hover(+b.dataset.i)});
-host.addEventListener('focusout',()=>hover(-1));
-host.addEventListener('click',e=>{const k=e.target.closest('.wkeyb');if(k&&MASK){hover(-1);host.classList.add('lit');play(byType(k.dataset.type),'hold');setTimeout(()=>host.classList.remove('lit'),2600)}});
+  const r=g.getBoundingClientRect(),hr=host.getBoundingClientRect();tip.hidden=false;tip.style.left=(r.left-hr.left+r.width/2)+'px';tip.style.top=(r.top-hr.top)+'px'}
+S.addEventListener('pointerover',e=>{const g=e.target.closest('.wn');if(g)hover(+g.dataset.i)});
+S.addEventListener('pointerleave',()=>hover(-1));
+S.addEventListener('focusin',e=>{const g=e.target.closest('.wn');if(g)hover(+g.dataset.i)});
+S.addEventListener('focusout',()=>hover(-1));
+
+/* ---------- key: show or hide each kind of line ---------- */
+const hidden=new Set();
+function toggleKey(b){const k=b.dataset.type;hidden.has(k)?hidden.delete(k):hidden.add(k);b.setAttribute('aria-pressed',!hidden.has(k));S.classList.toggle('no-'+k,hidden.has(k))}
+S.addEventListener('click',e=>{const b=e.target.closest('.kb');if(b)toggleKey(b)});
+S.addEventListener('keydown',e=>{const b=e.target.closest('.kb');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggleKey(b)}});
 
 /* ---------- search ---------- */
 const inp=$('#wfind'),dl=$('#wlist');
 const NAMES=[...new Set(ON.map(i=>HOT[i][3]))].sort((a,b)=>name(a).localeCompare(name(b)));
 dl.innerHTML=NAMES.map(id=>`<option value="${name(id)}">`).join('');
 inp.addEventListener('change',()=>{const v=inp.value.trim().toLowerCase();if(!v)return;const id=NAMES.find(i=>name(i).toLowerCase()===v)||NAMES.find(i=>name(i).toLowerCase().includes(v));if(!id)return;
-  const hits=ON.filter(i=>HOT[i][3]===id),bs=hits.map(i=>host.querySelector(`.wspot[data-i="${i}"]`));
-  bs[0].scrollIntoView({block:'center',inline:'center',behavior:RM?'auto':'smooth'});
-  bs.forEach(b=>{b.classList.remove('ping');void b.offsetWidth;b.classList.add('ping')});if(MASK)play(walk(hits,140),'hold')});
+  const gs=ON.filter(i=>HOT[i][3]===id).map(i=>S.querySelector(`.wn[data-i="${i}"]`));
+  gs[0].scrollIntoView({block:'center',inline:'center',behavior:RM?'auto':'smooth'});
+  gs.forEach(g=>{g.classList.remove('ping');void g.getBBox();g.classList.add('ping')})});
 
 /* ---------- zoom-in ---------- */
 const VERB_IN={m:'Crafted from',c:'Created with',d:'Dropped by',f:'Found on / grows from',u:'Gathered using'};
@@ -244,7 +236,7 @@ function chain(id,seen=new Set(),depth=0){const n=N[id];seen.add(id);
 function station(n){const c=n.in.filter(e=>e.k==='c').map(e=>e.s).find(s=>HOWTO.c[s]);if(c)return HOWTO.c[c];
   if(n.in.some(e=>e.k==='m'))return 'Craft it at a crafting table'+(n.in.filter(e=>e.k==='m').reduce((a,e)=>a+(e.alt?0:e.n),0)<=4?' or in your inventory':'');
   if(n.in.some(e=>e.k==='d'))return 'Defeat the mob that drops it';if(n.in.some(e=>e.k==='f'||e.k==='u'))return 'Gather it in the world';return 'Found naturally in the world'}
-const Z=Zoomer({poster:host,theme:'t-web',order:ON.map(String),key:c=>c.dataset.i,target:c=>c,cellFor:k=>host.querySelector(`.wspot[data-i="${k}"]`),
+const Z=Zoomer({poster:host,theme:'t-web',order:ON.map(String),key:c=>c.dataset.i,target:c=>c.querySelector('rect'),cellFor:k=>S.querySelector(`.wn[data-i="${k}"]`),
   before:()=>hover(-1),
   left:k=>{const id=HOT[+k][3],n=N[id],ni=new Set(n.in.map(e=>e.s)).size,no=new Set(n.out.map(e=>e.t)).size;
     return `${floaters('◆◇▪▫',12)}<div class="zbig" id="zbig"><img src="${TX(id)}" alt=""></div><h2 id="ztitle">${name(id)}</h2><div class="zmeta">${n.cl} · ${ni?`made from <b>${ni}</b>`:'<b>raw material</b>'} · used in <b>${no}</b></div>`},
@@ -256,7 +248,8 @@ const Z=Zoomer({poster:host,theme:'t-web',order:ON.map(String),key:c=>c.dataset.
     ${n.in.some(e=>e.k!=='u')?`<section class="zc zwide"><h3>Full chain back to raw materials</h3><div class="wtree">${chain(id)}</div></section>`:''}</div>`},
   after:()=>{$$('#zpanel .wmini path').forEach(p=>{const l=p.getTotalLength();p.style.strokeDasharray=l;p.style.strokeDashoffset=RM?0:l})}});
 $('#zoom').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b||!b.dataset.go)return;const i=onChart(b.dataset.go);if(i!==undefined){e.stopPropagation();Z.jump(String(i))}},true);
-host.addEventListener('click',e=>{const g=e.target.closest('.wspot');if(g)Z.open(g)});
+host.addEventListener('click',e=>{const g=e.target.closest('.wn');if(g)Z.open(g)});
+host.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest('.wn');if(!g)return;e.preventDefault();Z.open(g)});
 }
 function home(){const e=document.getElementById('pv-web');if(!e)return;
   const{IMG}=window.MC;const ic=['crafting_table','iron_ingot','diamond_pickaxe','blaze_powder'].map(n=>TEX['item_'+n]||TEX['block_'+n+'_front']);
